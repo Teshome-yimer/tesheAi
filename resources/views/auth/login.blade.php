@@ -89,7 +89,7 @@
                     ያስታውሰኝ
                 </label>
                 @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" style="color:var(--cyan); text-decoration:none;">ረስተዋል?</a>
+                    <a href="{{ route('password.request') }}" style="color:var(--cyan); text-decoration:none;">forgate password </a>
                 @endif
             </div>
 
