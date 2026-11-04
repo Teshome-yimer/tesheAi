@@ -620,6 +620,147 @@
     flex-wrap: wrap;
 }
 
+<footer class="custom-animated-footer">
+    <!-- Background Gradient Overlay for Readability -->
+    <div class="footer-overlay"></div>
+
+    <div class="container footer-content">
+        <!-- Top Section: Logo & Quick Links (Horizontal) -->
+        <div class="footer-top">
+            <!-- Logo Section -->
+            <div class="footer-brand">
+                <h2 class="footer-logo">Tesheai <span>Academy</span></h2>
+                <p class="footer-slogan">Master the Digital Era</p>
+            </div>
+
+            <!-- Horizontal Navigation Links -->
+            <div class="footer-links">
+                <a href="{{ url('/') }}#courses" class="f-link">Courses</a>
+                <a href="{{ url('/') }}" class="f-link">About Us</a>
+                <a href="#" class="f-link">Privacy Policy</a>
+                <a href="#" class="f-link">Terms of Service</a>
+                <a href="#" class="f-link">Contact Us</a>
+            </div>
+        </div>
+
+        <!-- Middle Section: Animated Social Media Icons -->
+        <div class="footer-socials">
+            <!-- Telegram -->
+            <a href="https://t.me/your_channel" target="_blank" class="social-btn telegram" aria-label="Telegram">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.02-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.05-.78 4.11-1.79 6.85-2.97 8.22-3.55 3.91-1.67 4.72-1.96 5.25-1.97.12 0 .38.03.55.17.14.12.18.28.2.45z"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="https://youtube.com/@TesheAi" target="_blank" class="social-btn youtube" aria-label="YouTube">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com" target="_blank" class="social-btn linkedin" aria-label="LinkedIn">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+        </div>
+
+        <!-- Bottom Section: Copyright -->
+        <div class="footer-bottom">
+            <p>© {{ date('Y') }} <strong>Tesheai Academy</strong>. All rights reserved. Made with ❤️ for Ethiopian learners.</p>
+        </div>
+    </div>
+</footer>
+
+<style>
+/* Footer Base Styling */
+.custom-animated-footer {
+    position: relative;
+    color: #fff;
+    padding: 50px 0 25px;
+    overflow: hidden;
+    background-color: #0f172a;
+}
+
+/* Moving/Animating Background Image (Continuous Ken Burns Animation) */
+.custom-animated-footer::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80') center center / cover no-repeat;
+    z-index: 0;
+    animation: bgMovement 20s ease-in-out infinite alternate;
+}
+
+/* Keyframes for Continuous Smooth Movement & Zoom */
+@keyframes bgMovement {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+    50% {
+        transform: scale(1.1) translate(-20px, -10px);
+    }
+    100% {
+        transform: scale(1.05) translate(15px, 10px);
+    }
+}
+
+/* Dark Gradient Overlay for perfect text visibility */
+.footer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(10, 15, 30, 0.95) 100%);
+    z-index: 1;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Footer Top Horizontal Layout */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.footer-logo span {
+    background: linear-gradient(135deg, var(--indigo, #6366f1), var(--cyan, #22d3ee));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-slogan {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin: 4px 0 0 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Links with Hover Effect */
+.footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
 .f-link {
     color: #cbd5e1;
     text-decoration: none;
@@ -674,7 +815,34 @@
 
 .social-btn:hover {
     transform: translateY(-6px) scale(1.1);
-    border-color: var(--cyan, #22
+    border-color: var(--cyan, #22d3ee);
+    color: var(--cyan, #22d3ee);
+    box-shadow: 0 10px 20px rgba(34, 211, 238, 0.3);
+}
+
+/* Bottom Copyright Section */
+.footer-bottom {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.footer-bottom strong {
+    color: #f8fafc;
+}
+
+/* Responsive view for mobile */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-links {
+        justify-content: center;
+        gap: 14px;
+    }
+}
+</style>
 @stack('scripts')
 <script>
 // Mobile Menu - Only Hamburger Button Toggles Menu
