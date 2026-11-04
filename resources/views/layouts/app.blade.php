@@ -536,7 +536,7 @@
 .custom-animated-footer {
     position: relative;
     color: #fff;
-    padding: 60px 0 30px;
+    padding: 200px 0 180px;
     overflow: hidden;
     background-color: #0b0f19;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -550,7 +550,7 @@
     width: 100%;
     height: 100%;
     background-image: url('https://pub-b8c690518b7943c082308948e4154850.r2.dev/thumbnails/photo_2026-11-04_19-23-22.jpg');
-    background-position: center center;
+    background-position: center 20px;
     background-size: contain;
     background-repeat: no-repeat;
     z-index: 0;
