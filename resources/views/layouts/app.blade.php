@@ -671,7 +671,7 @@
 }
 
 .footer-copy-text {
-    position: absolute;
+    position: relative;
     bottom: 0px; /* ከፉተሩ ጠርዝ 15 ፒክስል ከፍ ብሎ እንዲቀመጥ */
     left: 50%;
     transform: translateX(-50%); /* በትክክል በመሃል እንዲሰለፍ */
