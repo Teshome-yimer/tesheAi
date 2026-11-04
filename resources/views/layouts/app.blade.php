@@ -485,66 +485,63 @@
 
     <div class="container footer-content" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
         
-        <!-- Footer Top Section: Logo & Links -->
+        <!-- Footer Top Section: Logo & Slogan -->
         <div class="footer-top-section">
             <div class="footer-brand">
                 <h2 class="footer-logo">Tesheai <span>Academy</span></h2>
                 <p class="footer-slogan">Master the Digital Era</p>
             </div>
+        </div>
 
-            <!-- Links with exact routes
-            <div class="footer-nav-links">
-                <a href="{{ url('/') }}#courses" class="f-link">Courses</a>
-                <a href="{{ url('/') }}" class="f-link">About Us</a> -->
+        <!-- Footer Bottom Section: Social Icons (Left), Copyright (Center), Links (Right) -->
+        <div class="footer-bottom-section">
+            <!-- Left Side: Social & Earning Icons -->
+            <div class="footer-socials-inline">
+                <!-- Telegram -->
+                <a href="https://t.me/+ybS52MpxkQ00NTRk" target="_blank" class="social-btn" aria-label="Telegram" title="Telegram">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.02-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.05-.78 4.11-1.79 6.85-2.97 8.22-3.55 3.91-1.67 4.72-1.96 5.25-1.97.12 0 .38.03.55.17.14.12.18.28.2.45z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="https://github.com" target="_blank" class="social-btn" aria-label="GitHub" title="GitHub Source Code">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+                <!-- Upwork -->
+                <a href="https://www.upwork.com" target="_blank" class="social-btn upwork-btn" aria-label="Upwork" title="Freelance on Upwork">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.56 13.52c-1.36 0-2.48-.92-2.88-2.16-.76 1.4-1.68 2.68-2.76 3.8-1.28 1.32-2.76 2.36-4.44 3.04-1.04.44-2.16.68-3.32.68C2.56 18.88 0 16.32 0 13.12s2.56-5.76 5.76-5.76c1.16 0 2.28.24 3.32.68 1.68.68 3.16 1.72 4.44 3.04 1.08 1.12 2 2.4 2.76 3.8.4-1.24 1.52-2.16 2.88-2.16 1.68 0 3.04 1.36 3.04 3.04s-1.36 3.04-3.04 3.04zM5.76 9.12c-2.2 0-4 1.8-4 4s1.8 4 4 4c1.16 0 2.24-.48 3.04-1.28-1.04-1.32-1.92-2.76-2.6-4.32-.28-.64-.52-1.32-.72-2.04-.12-.24-.24-.48-.36-.72-.12-.04-.24-.04-.36-.04zm12.8 8c.84 0 1.52-.68 1.52-1.52s-.68-1.52-1.52-1.52-1.52.68-1.52 1.52.68 1.52 1.52 1.52zM13.2 7.36h-2.16c-.32 1.48-.84 2.96-1.56 4.36 1.04-.64 2-1.44 2.84-2.36.28-.32.56-.64.88-.96zm.24 7.68c.8-1.44 1.44-2.96 1.88-4.52-.84.92-1.8 1.72-2.84 2.36.32.72.64 1.44.96 2.16z"/></svg>
+                </a>
+                <!-- Online Earning / Dollar Icon -->
+                <a href="{{ url('/') }}#courses" class="social-btn dollar-btn" aria-label="Earn in Dollars Online" title="Earn in Dollars Online">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.93V18h-2v-1.07c-2.09-.27-3.5-1.63-3.79-3.24h2.09c.23 1.05 1.14 1.76 2.7 1.76 1.57 0 2.39-.71 2.39-1.67 0-1.12-.9-1.57-2.7-1.99-2.35-.55-4.1-1.33-4.1-3.51 0-1.74 1.35-3.1 3.41-3.37V4h2v1.08c1.84.25 3.12 1.51 3.4 3.01h-2.07c-.22-.88-.94-1.45-2.33-1.45-1.32 0-2.14.65-2.14 1.53 0 .97.87 1.36 2.61 1.77 2.45.58 4.19 1.44 4.19 3.65 0 1.84-1.41 3.14-3.52 3.44z"/></svg>
+                </a>
+            </div>
+
+            <!-- Center: Copyright Text -->
+            <div class="footer-copy-text">
+                <p style="font-size:0.85rem; margin: 0;">© {{ date('Y') }} <strong>Tesheai Academy</strong>. All rights reserved. | Made with ❤️ for Ethiopian learners</p>
+            </div>
+
+            <!-- Right Side: Links (Privacy, Terms, Contact) -->
+            <div class="footer-nav-links-bottom">
                 <a href="{{ route('privacy') }}" class="f-link">Privacy Policy</a>
+                <span class="separator">|</span>
                 <a href="{{ route('terms') }}" class="f-link">Terms of Service</a>
+                <span class="separator">|</span>
                 <a href="{{ route('contact') }}" class="f-link">Contact Us</a>
             </div>
-        </div>
-
-        <!-- Social & Freelancing/Earning Icons Section -->
-        <div class="footer-socials">
-            <!-- Telegram -->
-            <a href="https://t.me/+ybS52MpxkQ00NTRk" target="_blank" class="social-btn" aria-label="Telegram" title="Telegram">
-                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.02-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.05-.78 4.11-1.79 6.85-2.97 8.22-3.55 3.91-1.67 4.72-1.96 5.25-1.97.12 0 .38.03.55.17.14.12.18.28.2.45z"/></svg>
-            </a>
-            <!-- YouTube
-            <a href="https://youtube.com/@TesheAi" target="_blank" class="social-btn" aria-label="YouTube" title="YouTube">
-                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a> -->
-            <!-- GitHub -->
-            <a href="https://github.com" target="_blank" class="social-btn" aria-label="GitHub" title="GitHub Source Code">
-                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <!-- Upwork -->
-            <a href="https://www.upwork.com" target="_blank" class="social-btn upwork-btn" aria-label="Upwork" title="Freelance on Upwork">
-                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.56 13.52c-1.36 0-2.48-.92-2.88-2.16-.76 1.4-1.68 2.68-2.76 3.8-1.28 1.32-2.76 2.36-4.44 3.04-1.04.44-2.16.68-3.32.68C2.56 18.88 0 16.32 0 13.12s2.56-5.76 5.76-5.76c1.16 0 2.28.24 3.32.68 1.68.68 3.16 1.72 4.44 3.04 1.08 1.12 2 2.4 2.76 3.8.4-1.24 1.52-2.16 2.88-2.16 1.68 0 3.04 1.36 3.04 3.04s-1.36 3.04-3.04 3.04zM5.76 9.12c-2.2 0-4 1.8-4 4s1.8 4 4 4c1.16 0 2.24-.48 3.04-1.28-1.04-1.32-1.92-2.76-2.6-4.32-.28-.64-.52-1.32-.72-2.04-.12-.24-.24-.48-.36-.72-.12-.04-.24-.04-.36-.04zm12.8 8c.84 0 1.52-.68 1.52-1.52s-.68-1.52-1.52-1.52-1.52.68-1.52 1.52.68 1.52 1.52 1.52zM13.2 7.36h-2.16c-.32 1.48-.84 2.96-1.56 4.36 1.04-.64 2-1.44 2.84-2.36.28-.32.56-.64.88-.96zm.24 7.68c.8-1.44 1.44-2.96 1.88-4.52-.84.92-1.8 1.72-2.84 2.36.32.72.64 1.44.96 2.16z"/></svg>
-            </a>
-            <!-- Online Earning / Dollar Icon -->
-            <a href="{{ url('/') }}#courses" class="social-btn dollar-btn" aria-label="Earn in Dollars Online" title="Earn in Dollars Online">
-                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.93V18h-2v-1.07c-2.09-.27-3.5-1.63-3.79-3.24h2.09c.23 1.05 1.14 1.76 2.7 1.76 1.57 0 2.39-.71 2.39-1.67 0-1.12-.9-1.57-2.7-1.99-2.35-.55-4.1-1.33-4.1-3.51 0-1.74 1.35-3.1 3.41-3.37V4h2v1.08c1.84.25 3.12 1.51 3.4 3.01h-2.07c-.22-.88-.94-1.45-2.33-1.45-1.32 0-2.14.65-2.14 1.53 0 .97.87 1.36 2.61 1.77 2.45.58 4.19 1.44 4.19 3.65 0 1.84-1.41 3.14-3.52 3.44z"/></svg>
-            </a>
-        </div>
-
-        <!-- Footer Bottom Section: Copyright -->
-        <div class="footer-bottom-section">
-            <p style="font-size:0.9rem; margin: 0;">© {{ date('Y') }} <strong>Tesheai Academy</strong>. All rights reserved. | Made with ❤️ for Ethiopian learners</p>
         </div>
     </div>
 </footer>
 
 <style>
-/* Footer Base Styling with optimized padding for height */
 .custom-animated-footer {
     position: relative;
     color: #fff;
-   padding: 180px 0 150px;
+    padding: 60px 0 30px;
     overflow: hidden;
     background-color: #0b0f19;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Moving Background Image (Fully visible and animated) */
 .custom-animated-footer::before {
     content: '';
     position: absolute;
@@ -553,27 +550,19 @@
     width: 100%;
     height: 100%;
     background-image: url('https://pub-b8c690518b7943c082308948e4154850.r2.dev/thumbnails/photo_2026-11-04_19-23-22.jpg');
-    background-position: center 20%; /* ፎቶውን ከላይ ወደ ታች ትንሽ በማውረድ የላይኛውን ጽሑፍ እንዲያሳይ ያስችለዋል */
+    background-position: center center;
     background-size: contain;
     background-repeat: no-repeat;
     z-index: 0;
-    animation: continuousZoom 25s ease-in-out infinite alternate;
 }
 
-@keyframes continuousZoom {
-    0% { transform: scale(1) translate(0, 0); }
-    50% { transform: scale(1.08) translate(-10px, -8px); }
-    100% { transform: scale(1.04) translate(10px, 8px); }
-}
-
-/* Light dark overlay to make background image clearly vivid */
 .footer-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(11, 15, 25, 0.5) 0%, rgba(15, 23, 42, 0.6) 100%);
+    background: linear-gradient(135deg, rgba(11, 15, 25, 0.6) 0%, rgba(15, 23, 42, 0.7) 100%);
     z-index: 1;
 }
 
@@ -582,15 +571,12 @@
     z-index: 2;
 }
 
-/* Top Section Layout */
 .footer-top-section {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .footer-logo {
@@ -616,40 +602,29 @@
     text-shadow: 0 1px 3px rgba(0,0,0,0.8);
 }
 
-/* Navigation Links */
-.footer-nav-links {
+/* Bottom Section Layout (Flexbox to arrange Icons left, Copy center, Links right) */
+.footer-bottom-section {
+    position: relative;
+    z-index: 10;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 16px;
     flex-wrap: wrap;
-    font-size: 0.9rem;
-}
-
-.f-link {
-    color: #f1f5f9;
-    text-decoration: none;
-    font-weight: 500;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #e2e8f0;
     text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-    transition: color 0.3s ease, transform 0.2s ease;
 }
 
-.f-link:hover {
-    color: var(--cyan, #22d3ee);
-    text-decoration: underline;
-    transform: translateY(-1px);
-}
-
-/* Social & Special Icons */
-.footer-socials {
+.footer-socials-inline {
     display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin: 20px 0;
+    gap: 10px;
 }
 
 .social-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     background: rgba(11, 15, 25, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -663,43 +638,62 @@
 }
 
 .social-btn:hover {
-    transform: translateY(-4px) scale(1.1);
+    transform: translateY(-3px) scale(1.1);
     border-color: var(--cyan, #22d3ee);
     color: var(--cyan, #22d3ee);
-    box-shadow: 0 8px 16px rgba(34, 211, 238, 0.4);
+    box-shadow: 0 6px 12px rgba(34, 211, 238, 0.4);
 }
 
-/* Special glow color for Upwork and Dollar earning icon */
 .upwork-btn:hover, .dollar-btn:hover {
     border-color: #10b981 !important;
     color: #10b981 !important;
-    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.4) !important;
+    box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4) !important;
 }
 
-/* Bottom Copyright Section */
-.footer-bottom-section {
-    position: relative;
-    z-index: 10; /* የቅጂ መብት ጽሑፉ ከፎቶው በላይ ሆኖ በግልጽ እንዲታይ ያደርጋል */
+.footer-copy-text {
     text-align: center;
-    color: #e2e8f0;
-    padding-top: 20px;
-    margin-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-grow: 1;
+}
+
+.footer-nav-links-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+}
+
+.f-link {
+    color: #f1f5f9;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.f-link:hover {
+    color: var(--cyan, #22d3ee);
+    text-decoration: underline;
+}
+
+.separator {
+    color: rgba(255, 255, 255, 0.4);
 }
 
 .footer-bottom-section strong {
     color: #ffffff;
 }
 
-/* Responsive Mobile Adjustments */
-@media (max-width: 768px) {
-    .footer-top-section {
+/* Responsive for Mobile */
+@media (max-width: 992px) {
+    .footer-bottom-section {
         flex-direction: column;
         text-align: center;
+        gap: 15px;
     }
-    .footer-nav-links {
+    .footer-socials-inline {
         justify-content: center;
-        gap: 12px;
+    }
+    .footer-nav-links-bottom {
+        justify-content: center;
     }
 }
 </style>
