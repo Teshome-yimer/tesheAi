@@ -619,7 +619,7 @@
    align-items: flex-end;
     flex-wrap: wrap;
     gap: 15px;
-    padding-top: 20px;
+    padding-top: 70px;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     color: #e2e8f0;
 }
@@ -629,19 +629,32 @@
     gap: 10px;
 }
 
-.social-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(11, 15, 25, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    text-decoration: none;
-    backdrop-filter: blur(4px);
-    transition: all 0.3s ease;
+/* የቴሌግራም ኦፊሴላዊ ከለር (ሁልጊዜ የሚታይ) */
+.social-btn[aria-label="Telegram"] {
+    background-color: #24A1DE !important;
+    border-color: #24A1DE !important;
+    color: #fff !important;
+}
+
+/* የጊትሀብ ኦፊሴላዊ ከለር (ሁልጊዜ የሚታይ) */
+.social-btn[aria-label="GitHub"] {
+    background-color: #24292e !important;
+    border-color: #24292e !important;
+    color: #fff !important;
+}
+
+/* የአፕወርክ ኦፊሴላዊ ከለር (ሁልጊዜ የሚታይ) */
+.social-btn.upwork-btn {
+    background-color: #14a800 !important;
+    border-color: #14a800 !important;
+    color: #fff !important;
+}
+
+/* የዶላር / የገቢ አኮን ኦፊሴላዊ ከለር (ሁልጊዜ የሚታይ) */
+.social-btn.dollar-btn {
+    background-color: #0070ba !important;
+    border-color: #0070ba !important;
+    color: #fff !important;
 }
 
 .social-btn:hover {
