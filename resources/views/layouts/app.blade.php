@@ -538,7 +538,7 @@
 .custom-animated-footer {
     position: relative;
     color: #fff;
-   padding: 100px 0 80px;
+   padding: 180px 0 150px;
     overflow: hidden;
     background-color: #0b0f19;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
