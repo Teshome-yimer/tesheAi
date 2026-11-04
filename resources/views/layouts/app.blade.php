@@ -616,7 +616,7 @@
     z-index: 10;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+   align-items: flex-end;
     flex-wrap: wrap;
     gap: 15px;
     padding-top: 20px;
@@ -659,8 +659,8 @@
 
 .footer-copy-text {
     flex-grow: 1;
-    text-align: center;      /* ጽሑፉ በአግድም በመሃል እንዲሆን */
-    align-self: flex-end;    /* ጽሑፉን ከታች ጠርዝ ጋር ለማስጠጋት */
+    text-align: center;
+    margin-top: auto; /* ጽሑፉ ከታችኛው ጠርዝ ጋር በትክክል እንዲጣበቅ ይረዳዋል */
 }
 
 /* ሊንኮቹን ሙሉ በሙሉ ወደ ቀኝ ጠርዝ (ከቻት አኮኑ በላይ ባለው ባዶ ቦታ) ይወስዳቸዋል */
