@@ -26,7 +26,7 @@
     <!-- Open Graph Meta Tags (ለ Facebook፣ Telegram እና WhatsApp Link Share ሲደረግ እንዲያምር) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Tesheai Academy - Educational Platform & Courses">
-    <meta property="og:description" content="<meta name="twitter:description" content="በአርቴፊሻል ኢንተለጀንስ (AI) የተደገፈ የቴክኖሎጂ፣ የፕሮግራሚንግ እና የኮምፒዩተር ሳይንስ ማሰልጠኛ መድረክ። ኮርሶችን በነጻ እና በቅናሽ ያግኙ!">">
+    <meta property="og:description" content="<meta name="twitter:description" content="በአርቴፊሻል ኢንተለጀንስ (AI) የተደገፈ የቴክኖሎጂ፣ የፕሮግራሚንግ እና የኮምፒዩተር ሳይንስ ማሰልጠኛ መድረክ። ኮርሶችን በነጻ እና በቅናሽ ያግኙ!">
     <meta property="og:url" content="https://tesheai.com">
     <meta property="og:site_name" content="Tesheai Academy">
     <meta property="og:image" content="{{ asset('images/favicon-32x32.png') }}">
