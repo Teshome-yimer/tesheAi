@@ -671,14 +671,13 @@
 }
 
 .footer-copy-text {
-    position: static;
+    position: absolute;
     bottom: 0px; /* ከፉተሩ ጠርዝ 15 ፒክስል ከፍ ብሎ እንዲቀመጥ */
     left: 50%;
     transform: translateX(-50%); /* በትክክል በመሃል እንዲሰለፍ */
     margin-top: auto;
     z-index: 10;
     width: 100%;
-    flex-grow: 1;
     text-align: center;
 }
 
