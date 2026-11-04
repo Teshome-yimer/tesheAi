@@ -554,6 +554,14 @@
     background-size: contain;
     background-repeat: no-repeat;
     z-index: 0;
+/* ፎቶው በቀጣይነት እንዲያጉልና እንዲያሳንስ (Zoom in/out) አኒሜሽኑን እዚህ ጋር እናበራዋለን */
+    animation: continuousZoom 25s ease-in-out infinite alternate;
+}
+
+@keyframes continuousZoom {
+    0% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.05) translate(-5px, -5px); }
+    100% { transform: scale(1.02) translate(5px, 5px); }
 }
 
 .footer-overlay {
@@ -657,9 +665,15 @@
 
 .footer-nav-links-bottom {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column; /* ጽሑፎቹን ከላይ ወደ ታች (Top-Down) በረድፍ ይደረድራቸዋል */
+    align-items: flex-end; /* በቀኝ በኩል (Right) እንዲሰለፉ ያደርጋል */
+    gap: 6px; /* በእያንዳንዱ ሊንክ መካከል ያለው ክፍተት */
     font-size: 0.85rem;
+}
+
+/* ከመካከላቸው የነበሩትን የመለያያ መስመሮች (|) እንደብቃቸዋለን */
+.footer-nav-links-bottom .separator {
+    display: none; 
 }
 
 .f-link {
