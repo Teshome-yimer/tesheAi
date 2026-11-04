@@ -672,7 +672,7 @@
 
 .footer-copy-text {
     position: absolute;
-    bottom: 15px; /* ከፉተሩ ጠርዝ 15 ፒክስል ከፍ ብሎ እንዲቀመጥ */
+    bottom: 0px; /* ከፉተሩ ጠርዝ 15 ፒክስል ከፍ ብሎ እንዲቀመጥ */
     left: 50%;
     transform: translateX(-50%); /* በትክክል በመሃል እንዲሰለፍ */
     margin: 0;
