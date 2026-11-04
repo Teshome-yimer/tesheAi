@@ -667,14 +667,16 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 6px;
-    position: relative;
-    right: 0;
+    gap: 8px;
+    position: absolute;
+    right: 20px;
+    bottom: 25px;
+    z-index: 20;
 }
 
 .footer-nav-links-bottom .f-link {
     background: rgba(11, 15, 25, 0.7); /* የባክግራውንድ ከለር (ለበተን ገጽታ) */
-    border: 1px solid rgba(255, 255, 255, 0.2); /* ቀጭን ድንበር (Border) */
+    border: none; /* ቀጭን ድንበር (Border) */
     padding: 6px 14px;
     border-radius: 6px; /* የቆንጆ በተን ቅርጽ እንዲኖረው ማዕዘኑን ማጠፍ */
     color: #f1f5f9;
