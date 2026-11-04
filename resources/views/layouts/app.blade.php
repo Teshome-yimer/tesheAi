@@ -669,7 +669,7 @@
     align-items: flex-end;
     gap: 8px;
     position: absolute;
-    right: 50px;
+    right: 5px;
     bottom: 25px;
     z-index: 20;
 }
