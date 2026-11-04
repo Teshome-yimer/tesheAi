@@ -494,8 +494,8 @@
 
             <!-- Links with exact routes -->
             <div class="footer-nav-links">
-                <a href="{{ url('/') }}#courses" class="f-link">Courses</a>
-                <a href="{{ url('/') }}" class="f-link">About Us</a>
+                <!-- <a href="{{ url('/') }}#courses" class="f-link">Courses</a>
+                <a href="{{ url('/') }}" class="f-link">About Us</a> -->
                 <a href="{{ route('privacy') }}" class="f-link">Privacy Policy</a>
                 <a href="{{ route('terms') }}" class="f-link">Terms of Service</a>
                 <a href="{{ route('contact') }}" class="f-link">Contact Us</a>
@@ -505,13 +505,13 @@
         <!-- Social & Freelancing/Earning Icons Section -->
         <div class="footer-socials">
             <!-- Telegram -->
-            <a href="https://t.me/your_channel" target="_blank" class="social-btn" aria-label="Telegram" title="Telegram">
+            <a href="https://t.me/+ybS52MpxkQ00NTRk" target="_blank" class="social-btn" aria-label="Telegram" title="Telegram">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.02-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.05-.78 4.11-1.79 6.85-2.97 8.22-3.55 3.91-1.67 4.72-1.96 5.25-1.97.12 0 .38.03.55.17.14.12.18.28.2.45z"/></svg>
             </a>
-            <!-- YouTube -->
+            <!-- YouTube
             <a href="https://youtube.com/@TesheAi" target="_blank" class="social-btn" aria-label="YouTube" title="YouTube">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
+            </a>   -->
             <!-- GitHub -->
             <a href="https://github.com" target="_blank" class="social-btn" aria-label="GitHub" title="GitHub Source Code">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -552,7 +552,7 @@
     left: -15%;
     width: 130%;
     height: 130%;
-    background: url('https://www.google.com/search?q=graduate+tech+skills+student&client=ms-android-samsung-ss&hs=7vGW&sca_esv=f0f7d3a8a529a5b8&udm=2&sxsrf=AKL5yDjn6r1DMbxpPYoVbwBs5Qk4XGrzeg%3A1793788004909&ei=ZAjrao71NtmK7NYP-8H6gAs&biw=411&bih=788#sv=CAMSZhoyKhBlLU9wUHJQdzh3eHdBWW5NMg5PcFByUHc4d3h3QVluTToOUTlNOWYzY0h0NWVfUE0gBCokCg5jUjhlRFRHaWlCX1hyTRIQZS1PcFByUHc4d3h3QVluTRgAMAFKBAgBEAJQARgHIKex4vUNSggQAhgBIAIoAQ') center center / cover no-repeat;
+    background: url('https://pub-b8c690518b7943c082308948e4154850.r2.dev/thumbnails/photo_2026-11-04_19-23-22.jpg') center center / cover no-repeat;
     z-index: 0;
     animation: continuousZoom 25s ease-in-out infinite alternate;
 }
