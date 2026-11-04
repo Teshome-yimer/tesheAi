@@ -157,7 +157,7 @@
                 የሶፍትዌር ኢንጂነር፣ የቴክኖሎጂ አማካሪ እና የዲጂታል ክህሎቶች አሰልጣኝ<br>
                 (Software Engineer, Tech Consultant & Digital Skills Instructor)
             </p>
-            <p>Teshome is a Software Engineer, Tech Consultant, and Lead Instructor with 3+ years of experience building modern digital solutions.</p>
+            <p>Teshome is a Software Engineer, Tech Consultant, and Lead Instructor with 4+ years of experience building modern digital solutions.</p>
             
             <div style="display:flex; justify-content:center; gap:40px; margin-top:24px;">
                 <div>
