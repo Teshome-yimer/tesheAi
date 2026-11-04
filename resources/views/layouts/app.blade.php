@@ -19,14 +19,14 @@
 
     <!-- ===== የ SEO META TAGS (በዚህ ቦታ ይተካ/ይግባ) ===== -->
     <meta name="description" content="Tesheai Academy - የቴክኖሎጂ፣ የፕሮግራሚንግ እና የኮምፒዩተር ሳይንስ ኮርሶችን እና መጻሕፍትን በነጻ እና በቅናሽ የሚያገኙበት የኢትዮጵያውያን የትምህርት መድረክ።">
-    <meta name="keywords" content="Khilx Academy,Tesheai, evangadi,honasmuhe,ethiocoder,5 million coder,Tesheai Academy, Teshe AI, Programming Courses Ethiopia, Computer Science Amharic, Web Development Amharic, የሶፍትዌር ትምህርት, የፕሮግራሚንግ ኮርስ">
+    <meta name="keywords" content=" tesheai,tesheai.com,Tesheai, evangadi,honasmuhe,ethiocoder,5 million coder,Tesheai Academy, Teshe AI, Programming Courses Ethiopia, Computer Science Amharic, Web Development Amharic, የሶፍትዌር ትምህርት, የፕሮግራሚንግ ኮርስ">
     <meta name="author" content="Tesheai Academy">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph Meta Tags (ለ Facebook፣ Telegram እና WhatsApp Link Share ሲደረግ እንዲያምር) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Tesheai Academy - Educational Platform & Courses">
-    <meta property="og:description" content="የቴክኖሎጂ፣ የፕሮግራሚንግ እና የኮምፒዩተር ሳይንስ ኮርሶችን በነጻ እና በቅናሽ የሚያገኙበት መድረክ።">
+    <meta property="og:description" content="<meta name="twitter:description" content="በአርቴፊሻል ኢንተለጀንስ (AI) የተደገፈ የቴክኖሎጂ፣ የፕሮግራሚንግ እና የኮምፒዩተር ሳይንስ ማሰልጠኛ መድረክ። ኮርሶችን በነጻ እና በቅናሽ ያግኙ!">">
     <meta property="og:url" content="https://tesheai.com">
     <meta property="og:site_name" content="Tesheai Academy">
     <meta property="og:image" content="{{ asset('images/favicon-32x32.png') }}">
@@ -34,7 +34,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tesheai Academy - Educational Platform & Courses">
-    <meta name="twitter:description" content="የቴክኖሎጂ፣ የፕሮግራሚንግ እና የኮምፒዩተር ሳይንስ ኮርሶችን በነጻ እና በቅናሽ የሚያገኙበት መድረክ።">
+    <meta name="twitter:description" content="በአርቴፊሻል ኢንተለጀንስ (AI) የተደገፈ የቴክኖሎጂ፣ የፕሮግራሚንግ እና የኮምፒዩተር ሳይንስ ማሰልጠኛ መድረክ። ኮርሶችን በነጻ እና በቅናሽ ያግኙ!">
     <!-- ======================================================= -->
 
     <title>@yield('title', config('app.name', 'Tesheai Academy'))</title>
@@ -683,7 +683,7 @@
     align-items: flex-end;
     gap: 8px;
     position: absolute;
-    right: -35px;
+    right: -80px;
     bottom: 25px;
     z-index: 20;
 }
