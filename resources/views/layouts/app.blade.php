@@ -665,15 +665,34 @@
 
 .footer-nav-links-bottom {
     display: flex;
-    flex-direction: column; /* ጽሑፎቹን ከላይ ወደ ታች (Top-Down) በረድፍ ይደረድራቸዋል */
-    align-items: flex-end; /* በቀኝ በኩል (Right) እንዲሰለፉ ያደርጋል */
-    gap: 6px; /* በእያንዳንዱ ሊንክ መካከል ያለው ክፍተት */
-    font-size: 0.85rem;
+    flex-direction: column;
+    align-items: flex-end; /* ሊንኮቹን ሙሉ በሙሉ ወደ ቀኝ ጠርዝ ይወስዳቸዋል */
+    gap: 8px;
 }
 
-/* ከመካከላቸው የነበሩትን የመለያያ መስመሮች (|) እንደብቃቸዋለን */
+.footer-nav-links-bottom .f-link {
+    background: rgba(11, 15, 25, 0.7); /* የባክግራውንድ ከለር (ለበተን ገጽታ) */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* ቀጭን ድንበር (Border) */
+    padding: 6px 14px;
+    border-radius: 6px; /* የቆንጆ በተን ቅርጽ እንዲኖረው ማዕዘኑን ማጠፍ */
+    color: #f1f5f9;
+    text-decoration: none;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+    text-align: right;
+    display: inline-block;
+}
+
+.footer-nav-links-bottom .f-link:hover {
+    border-color: var(--cyan, #22d3ee);
+    color: var(--cyan, #22d3ee);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3);
+}
+
 .footer-nav-links-bottom .separator {
-    display: none; 
+    display: none; /* በመካከላቸው የነበረውን መስመር (|) ይደብቀዋል */
 }
 
 .f-link {
