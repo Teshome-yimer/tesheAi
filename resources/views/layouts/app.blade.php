@@ -480,17 +480,67 @@
     @yield('content')
 </main>
 
-<footer>
-    <div class="container">
-        <p style="font-size:0.9rem;">© {{ date('Y') }} Tesheai Academy. All rights reserved. | Made with ❤️ for Ethiopian learners</p>
+<footer style="background: var(--bg2); border-top: 1px solid var(--border); padding: 60px 0 30px; color: var(--muted); font-size: 0.9rem;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+            
+            <!-- Column 1: Brand & About -->
+            <div>
+                <h3 style="color: var(--text); font-size: 1.2rem; font-weight: 800; margin-bottom: 16px; background: linear-gradient(135deg, var(--indigo), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Tesheai Academy
+                </h3>
+                <p style="line-height: 1.6; margin-bottom: 20px; font-size: 0.95rem;">
+                    በዓለም አቀፍ ደረጃ በስፋት የሚፈለጉ ዘመናዊ የቴክኖሎጂ፣ የፕሮግራሚንግ እና የዲጂታል ክህሎቶችን በራስዎ ፍጥነት ይማሩ።
+                </p>
+                <!-- Social Media Icons -->
+                <div style="display: flex; gap: 12px;">
+                    <!-- Telegram -->
+                    <a href="https://t.me/your_channel" target="_blank" style="width: 38px; height: 38px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text); transition: 0.3s;" onmouseover="this.style.borderColor='var(--cyan)'; this.style.color='var(--cyan)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.02-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.05-.78 4.11-1.79 6.85-2.97 8.22-3.55 3.91-1.67 4.72-1.96 5.25-1.97.12 0 .38.03.55.17.14.12.18.28.2.45ignes.../></svg>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="https://youtube.com/@TesheAi" target="_blank" style="width: 38px; height: 38px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text); transition: 0.3s;" onmouseover="this.style.borderColor='var(--cyan)'; this.style.color='var(--cyan)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com" target="_blank" style="width: 38px; height: 38px; border-radius: 50%; background: var(--bg3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text); transition: 0.3s;" onmouseover="this.style.borderColor='var(--cyan)'; this.style.color='var(--cyan)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div>
+                <h4 style="color: var(--text); font-size: 1rem; font-weight: 700; margin-bottom: 16px;">ፈጣን አገናኞች (Quick Links)</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+                    <li><a href="{{ url('/') }}#courses" style="color: var(--muted); text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--muted)'">ኮርሶቻችን (Courses)</a></li>
+                    <li><a href="{{ url('/') }}" style="color: var(--muted); text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--muted)'">ስለኛ (About Us)</a></li>
+                    <li><a href="#" style="color: var(--muted); text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--muted)'">አስተማሪዎቻችን (Instructors)</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Legal & Support -->
+            <div>
+                <h4 style="color: var(--text); font-size: 1rem; font-weight: 700; margin-bottom: 16px;">ድጋፍ እና ህጋዊ (Support)</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+                    <li><a href="#" style="color: var(--muted); text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--muted)'">የግላዊነት ፖሊሲ (Privacy Policy)</a></li>
+                    <li><a href="#" style="color: var(--muted); text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--cyan)'">የአገልግሎት ውሎች (Terms of Service)</a></li>
+                    <li><a href="#" style="color: var(--muted); text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--muted)'">ያግኙን (Contact Us)</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Bottom Copyright Row -->
+        <div style="border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.85rem;">
+            <div>
+                © {{ date('Y') }} Tesheai Academy. All rights reserved.
+            </div>
+            <div>
+                Made with ❤️ for Ethiopian learners
+            </div>
+        </div>
     </div>
-    <div class="flex justify-center space-x-4 text-sm text-gray-400 mt-4 mb-2">
-    <a href="{{ route('privacy') }}" class="hover:underline">Privacy Policy</a>
-    <span>|</span>
-    <a href="{{ route('terms') }}" class="hover:underline">Terms of Service</a>
-    <span>|</span>
-    <a href="{{ route('contact') }}" class="hover:underline">Contact Us</a>
-</div>
 </footer>
 @stack('scripts')
 <script>
