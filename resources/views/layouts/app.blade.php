@@ -748,8 +748,25 @@
     .footer-socials-inline {
         justify-content: center;
     }
-    .footer-nav-links-bottom {
+   /* .footer-nav-links-bottom {
         justify-content: left;
+    }*/
+    .footer-nav-links-bottom {
+        display: flex;
+        flex-direction: row; /* Privacy፣ Terms እና Contact በአግድም እንዲደረደሩ */
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        position: static;
+        width: 100%;
+    }
+    .footer-copy-text {
+        position: static; /* በሞባይል አብሶሉት እንዳይሆን እና በቅደም ተከተል ከታች እንዲቀመጥ */
+        transform: none;
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
     }
 }
 </style>
