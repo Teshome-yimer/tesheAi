@@ -741,7 +741,7 @@
 /* Responsive for Mobile */
 @media (max-width: 992px) {
     .footer-bottom-section {
-        flex-direction: flex;
+        flex-direction: row;
         text-align: center;
         gap: 15px;
     }
