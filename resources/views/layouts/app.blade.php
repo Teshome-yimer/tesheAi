@@ -552,7 +552,7 @@
     left: -15%;
     width: 130%;
     height: 130%;
-    background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80') center center / cover no-repeat;
+    background: url('https://www.google.com/search?q=graduate+tech+skills+student&client=ms-android-samsung-ss&hs=7vGW&sca_esv=f0f7d3a8a529a5b8&udm=2&sxsrf=AKL5yDjn6r1DMbxpPYoVbwBs5Qk4XGrzeg%3A1793788004909&ei=ZAjrao71NtmK7NYP-8H6gAs&biw=411&bih=788#sv=CAMSZhoyKhBlLU9wUHJQdzh3eHdBWW5NMg5PcFByUHc4d3h3QVluTToOUTlNOWYzY0h0NWVfUE0gBCokCg5jUjhlRFRHaWlCX1hyTRIQZS1PcFByUHc4d3h3QVluTRgAMAFKBAgBEAJQARgHIKex4vUNSggQAhgBIAIoAQ') center center / cover no-repeat;
     z-index: 0;
     animation: continuousZoom 25s ease-in-out infinite alternate;
 }
