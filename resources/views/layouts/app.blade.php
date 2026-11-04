@@ -688,7 +688,7 @@
     align-items: flex-end;
     gap: 8px;
     position: absolute;
-    right: 30px;
+    right: -85px;
     bottom: 25px;
     z-index: 20;
 }
