@@ -532,7 +532,6 @@
         </div>
     </div>
 </footer>
-
 <style>
 /* Footer Base Styling */
 .custom-animated-footer {
@@ -563,14 +562,15 @@
     100% { transform: scale(1.04) translate(10px, 10px); }
 }
 
-/* Dark Overlay for Readability */
+/* Lighter Dark Overlay so the background photo is clearly visible */
 .footer-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
+    height: 100vw; /* Covers full section */
     height: 100%;
-    background: linear-gradient(135deg, rgba(11, 15, 25, 0.94) 0%, rgba(15, 23, 42, 0.96) 100%);
+    background: linear-gradient(135deg, rgba(11, 15, 25, 0.78) 0%, rgba(15, 23, 42, 0.82) 100%);
     z-index: 1;
 }
 
@@ -587,7 +587,7 @@
     flex-wrap: wrap;
     gap: 20px;
     padding-bottom: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .footer-logo {
@@ -605,7 +605,7 @@
 
 .footer-slogan {
     font-size: 0.75rem;
-    color: #94a3b8;
+    color: #cbd5e1;
     margin: 2px 0 0 0;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -621,7 +621,7 @@
 }
 
 .f-link {
-    color: #94a3b8;
+    color: #e2e8f0;
     text-decoration: none;
     transition: color 0.3s ease, transform 0.2s ease;
 }
@@ -644,8 +644,8 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -658,25 +658,24 @@
     transform: translateY(-4px) scale(1.1);
     border-color: var(--cyan, #22d3ee);
     color: var(--cyan, #22d3ee);
-    box-shadow: 0 8px 16px rgba(34, 211, 238, 0.25);
+    box-shadow: 0 8px 16px rgba(34, 211, 238, 0.3);
 }
 
-/* Special glow color for Upwork and Dollar earning icon */
 .upwork-btn:hover, .dollar-btn:hover {
     border-color: #10b981 !important;
     color: #10b981 !important;
-    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3) !important;
+    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.35) !important;
 }
 
 /* Bottom Copyright Section */
 .footer-bottom-section {
     text-align: center;
-    color: #94a3b8;
+    color: #cbd5e1;
     padding-top: 10px;
 }
 
 .footer-bottom-section strong {
-    color: #f8fafc;
+    color: #ffffff;
 }
 
 /* Responsive Mobile Adjustments */
@@ -691,6 +690,7 @@
     }
 }
 </style>
+
 @stack('scripts')
 <script>
 // Mobile Menu - Only Hamburger Button Toggles Menu
