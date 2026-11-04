@@ -552,7 +552,7 @@
     left: -15%;
     width: 130%;
     height: 130%;
-    background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80') center center / cover no-repeat;
+    background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80') center center / cover no-repeat;
     z-index: 0;
     animation: continuousZoom 25s ease-in-out infinite alternate;
 }
