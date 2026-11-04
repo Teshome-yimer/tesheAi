@@ -671,9 +671,14 @@
 }
 
 .footer-copy-text {
-    flex-grow: 1;
+    position: absolute;
+    bottom: 15px; /* ከፉተሩ ጠርዝ 15 ፒክስል ከፍ ብሎ እንዲቀመጥ */
+    left: 50%;
+    transform: translateX(-50%); /* በትክክል በመሃል እንዲሰለፍ */
+    margin: 0;
+    z-index: 10;
+    width: 100%;
     text-align: center;
-    margin-top: auto; /* ጽሑፉ ከታችኛው ጠርዝ ጋር በትክክል እንዲጣበቅ ይረዳዋል */
 }
 
 /* ሊንኮቹን ሙሉ በሙሉ ወደ ቀኝ ጠርዝ (ከቻት አኮኑ በላይ ባለው ባዶ ቦታ) ይወስዳቸዋል */
