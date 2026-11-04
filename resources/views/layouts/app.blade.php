@@ -678,10 +678,13 @@
 
 /* Bottom Copyright Section */
 .footer-bottom-section {
+    position: relative;
+    z-index: 10; /* የቅጂ መብት ጽሑፉ ከፎቶው በላይ ሆኖ በግልጽ እንዲታይ ያደርጋል */
     text-align: center;
     color: #e2e8f0;
-    padding-top: 10px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer-bottom-section strong {
