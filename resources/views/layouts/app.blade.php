@@ -658,8 +658,9 @@
 }
 
 .footer-copy-text {
-    text-align: center;
     flex-grow: 1;
+    text-align: center;      /* ጽሑፉ በአግድም በመሃል እንዲሆን */
+    align-self: flex-end;    /* ጽሑፉን ከታች ጠርዝ ጋር ለማስጠጋት */
 }
 
 /* ሊንኮቹን ሙሉ በሙሉ ወደ ቀኝ ጠርዝ (ከቻት አኮኑ በላይ ባለው ባዶ ቦታ) ይወስዳቸዋል */
@@ -669,7 +670,7 @@
     align-items: flex-end;
     gap: 8px;
     position: absolute;
-    right: -5px;
+    right: -35px;
     bottom: 25px;
     z-index: 20;
 }
