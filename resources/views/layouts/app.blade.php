@@ -555,7 +555,7 @@
     background-repeat: no-repeat;
     z-index: 0;
 /* ፎቶው በቀጣይነት እንዲያጉልና እንዲያሳንስ (Zoom in/out) አኒሜሽኑን እዚህ ጋር እናበራዋለን */
-    animation: continuousZoom 25s ease-in-out infinite alternate;
+    animation: continuousZoom 5s ease-in-out infinite alternate;
 }
 
 @keyframes continuousZoom {
