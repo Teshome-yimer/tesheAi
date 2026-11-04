@@ -622,7 +622,6 @@
     padding-top: 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     color: #e2e8f0;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
 }
 
 .footer-socials-inline {
@@ -663,11 +662,14 @@
     flex-grow: 1;
 }
 
+/* ሊንኮቹን ሙሉ በሙሉ ወደ ቀኝ ጠርዝ (ከቻት አኮኑ በላይ ባለው ባዶ ቦታ) ይወስዳቸዋል */
 .footer-nav-links-bottom {
     display: flex;
     flex-direction: column;
-    align-items: flex-end; /* ሊንኮቹን ሙሉ በሙሉ ወደ ቀኝ ጠርዝ ይወስዳቸዋል */
-    gap: 8px;
+    align-items: flex-end;
+    gap: 6px;
+    position: relative;
+    right: 0;
 }
 
 .footer-nav-links-bottom .f-link {
