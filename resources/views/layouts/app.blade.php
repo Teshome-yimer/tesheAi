@@ -554,7 +554,7 @@
     height: 100%;
     background-image: url('https://pub-b8c690518b7943c082308948e4154850.r2.dev/thumbnails/photo_2026-11-04_19-23-22.jpg');
     background-position: center 20%; /* ፎቶውን ከላይ ወደ ታች ትንሽ በማውረድ የላይኛውን ጽሑፍ እንዲያሳይ ያስችለዋል */
-    background-size: cover;
+    background-size: contain;
     background-repeat: no-repeat;
     z-index: 0;
     animation: continuousZoom 25s ease-in-out infinite alternate;
