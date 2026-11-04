@@ -552,7 +552,7 @@
     left: -15%;
     width: 130%;
     height: 130%;
-    background: url('https://pub-b8c690518b7943c082308948e4154850.r2.dev/thumbnails/photo_2026-11-04_19-23-22.jpg') center center / cover no-repeat;
+    background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTifSV3-NEVOspgLetv-u9YJK4fWCmjxNOGMUIeJLHqkA&s=10') center center / cover no-repeat;
     z-index: 0;
     animation: continuousZoom 25s ease-in-out infinite alternate;
 }
