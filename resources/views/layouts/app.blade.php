@@ -480,7 +480,7 @@
     @yield('content')
 </main>
 <footer class="custom-animated-footer">
-    <!-- Background Gradient Overlay for Readability -->
+    <!-- Background Gradient Overlay (optimized to show background photo clearly) -->
     <div class="footer-overlay"></div>
 
     <div class="container footer-content" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
@@ -520,7 +520,7 @@
             <a href="https://www.upwork.com" target="_blank" class="social-btn upwork-btn" aria-label="Upwork" title="Freelance on Upwork">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.56 13.52c-1.36 0-2.48-.92-2.88-2.16-.76 1.4-1.68 2.68-2.76 3.8-1.28 1.32-2.76 2.36-4.44 3.04-1.04.44-2.16.68-3.32.68C2.56 18.88 0 16.32 0 13.12s2.56-5.76 5.76-5.76c1.16 0 2.28.24 3.32.68 1.68.68 3.16 1.72 4.44 3.04 1.08 1.12 2 2.4 2.76 3.8.4-1.24 1.52-2.16 2.88-2.16 1.68 0 3.04 1.36 3.04 3.04s-1.36 3.04-3.04 3.04zM5.76 9.12c-2.2 0-4 1.8-4 4s1.8 4 4 4c1.16 0 2.24-.48 3.04-1.28-1.04-1.32-1.92-2.76-2.6-4.32-.28-.64-.52-1.32-.72-2.04-.12-.24-.24-.48-.36-.72-.12-.04-.24-.04-.36-.04zm12.8 8c.84 0 1.52-.68 1.52-1.52s-.68-1.52-1.52-1.52-1.52.68-1.52 1.52.68 1.52 1.52 1.52zM13.2 7.36h-2.16c-.32 1.48-.84 2.96-1.56 4.36 1.04-.64 2-1.44 2.84-2.36.28-.32.56-.64.88-.96zm.24 7.68c.8-1.44 1.44-2.96 1.88-4.52-.84.92-1.8 1.72-2.84 2.36.32.72.64 1.44.96 2.16z"/></svg>
             </a>
-            <!-- Online Earning / Dollar Icon (የዶላር/ገቢ አዶ) -->
+            <!-- Online Earning / Dollar Icon -->
             <a href="{{ url('/') }}#courses" class="social-btn dollar-btn" aria-label="Earn in Dollars Online" title="Earn in Dollars Online">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.93V18h-2v-1.07c-2.09-.27-3.5-1.63-3.79-3.24h2.09c.23 1.05 1.14 1.76 2.7 1.76 1.57 0 2.39-.71 2.39-1.67 0-1.12-.9-1.57-2.7-1.99-2.35-.55-4.1-1.33-4.1-3.51 0-1.74 1.35-3.1 3.41-3.37V4h2v1.08c1.84.25 3.12 1.51 3.4 3.01h-2.07c-.22-.88-.94-1.45-2.33-1.45-1.32 0-2.14.65-2.14 1.53 0 .97.87 1.36 2.61 1.77 2.45.58 4.19 1.44 4.19 3.65 0 1.84-1.41 3.14-3.52 3.44z"/></svg>
             </a>
@@ -532,6 +532,7 @@
         </div>
     </div>
 </footer>
+
 <style>
 /* Footer Base Styling */
 .custom-animated-footer {
@@ -540,17 +541,17 @@
     padding: 45px 0 25px;
     overflow: hidden;
     background-color: #0b0f19;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* Moving Background Image - Graduates with Gowns and Caps */
 .custom-animated-footer::before {
     content: '';
     position: absolute;
-    top: -10%;
-    left: -10%;
-    width: 120%;
-    height: 120%;
+    top: -15%;
+    left: -15%;
+    width: 130%;
+    height: 130%;
     background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80') center center / cover no-repeat;
     z-index: 0;
     animation: continuousZoom 25s ease-in-out infinite alternate;
@@ -558,19 +559,18 @@
 
 @keyframes continuousZoom {
     0% { transform: scale(1) translate(0, 0); }
-    50% { transform: scale(1.08) translate(-15px, -10px); }
-    100% { transform: scale(1.04) translate(10px, 10px); }
+    50% { transform: scale(1.1) translate(-15px, -10px); }
+    100% { transform: scale(1.05) translate(15px, 10px); }
 }
 
-/* Lighter Dark Overlay so the background photo is clearly visible */
+/* Optimized Lighter Overlay so graduation photo is fully vivid and clear */
 .footer-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vw; /* Covers full section */
     height: 100%;
-    background: linear-gradient(135deg, rgba(11, 15, 25, 0.78) 0%, rgba(15, 23, 42, 0.82) 100%);
+    background: linear-gradient(135deg, rgba(11, 15, 25, 0.55) 0%, rgba(15, 23, 42, 0.65) 100%);
     z-index: 1;
 }
 
@@ -587,7 +587,7 @@
     flex-wrap: wrap;
     gap: 20px;
     padding-bottom: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footer-logo {
@@ -595,6 +595,7 @@
     font-weight: 800;
     margin: 0;
     color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
 .footer-logo span {
@@ -605,10 +606,11 @@
 
 .footer-slogan {
     font-size: 0.75rem;
-    color: #cbd5e1;
+    color: #e2e8f0;
     margin: 2px 0 0 0;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
 }
 
 /* Navigation Links */
@@ -621,8 +623,10 @@
 }
 
 .f-link {
-    color: #e2e8f0;
+    color: #f1f5f9;
     text-decoration: none;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
     transition: color 0.3s ease, transform 0.2s ease;
 }
 
@@ -644,13 +648,14 @@
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(11, 15, 25, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
     color: #fff;
     text-decoration: none;
+    backdrop-filter: blur(4px);
     transition: all 0.3s ease;
 }
 
@@ -658,20 +663,22 @@
     transform: translateY(-4px) scale(1.1);
     border-color: var(--cyan, #22d3ee);
     color: var(--cyan, #22d3ee);
-    box-shadow: 0 8px 16px rgba(34, 211, 238, 0.3);
+    box-shadow: 0 8px 16px rgba(34, 211, 238, 0.4);
 }
 
+/* Special glow color for Upwork and Dollar earning icon */
 .upwork-btn:hover, .dollar-btn:hover {
     border-color: #10b981 !important;
     color: #10b981 !important;
-    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.35) !important;
+    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.4) !important;
 }
 
 /* Bottom Copyright Section */
 .footer-bottom-section {
     text-align: center;
-    color: #cbd5e1;
+    color: #e2e8f0;
     padding-top: 10px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
 }
 
 .footer-bottom-section strong {
@@ -690,7 +697,6 @@
     }
 }
 </style>
-
 @stack('scripts')
 <script>
 // Mobile Menu - Only Hamburger Button Toggles Menu
