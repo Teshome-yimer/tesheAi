@@ -47,4 +47,15 @@ class User extends Authenticatable
     {
         return $this->enrollments()->where('course_id', $courseId)->exists();
     }
+
+    /**
+     * Send the password reset notification.
+     *
+     * @param  string  $token
+     * @return void
+     */
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new \Illuminate\Auth\Notifications\ResetPassword($token));
+    }
 }
