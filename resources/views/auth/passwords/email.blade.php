@@ -7,9 +7,9 @@
         <h1 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; color: #1e293b;">Reset your password</h1>
         <p style="color: #64748b; margin-bottom: 24px; font-size: 0.95rem;">Enter your email and we will send a password reset link.</p>
 
-        @if(session('status'))
+       @if(session('status'))
             <div class="flash" style="background: #f0fdf4; color: #166534; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem; border: 1px solid #bbf7d0;">
-                {{ session('status') }}
+                {{ session('status') }} የፓስወርድ ማስተካከያ ሊንክ ወደ ኢሜይልዎ ተልኳል!
             </div>
         @endif
 
