@@ -86,10 +86,10 @@
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; font-size:0.82rem;">
                 <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--muted);">
                     <input type="checkbox" name="remember" id="remember" style="accent-color:var(--indigo);">
-                    ያስታውሰኝ
+                   Remember me
                 </label>
                 @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" style="color:var(--cyan); text-decoration:none;">forgate password </a>
+                    <a href="{{ route('password.request') }}" style="color:var(--cyan); text-decoration:none;">Password ቀይር </a>
                 @endif
             </div>
 
