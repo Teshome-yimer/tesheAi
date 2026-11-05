@@ -52,7 +52,7 @@ class ResetPasswordController extends Controller
             }
         );
 
-        return $status == Password::RESET_SUCCESS
+        return $status == Password::PASSWORD_RESET
                     ? redirect($this->redirectTo)->with('status', __($status))
                     : back()->withErrors(['email' => [__($status)]]);
     }
