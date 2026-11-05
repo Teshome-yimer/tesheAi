@@ -91,11 +91,11 @@
     {{-- Courses --}}
     <section id="courses" class="section-gap">
         <div class="section-title">
-            <h2>All Videos</h2>
+            <h2>All Courses</h2>
             @if(!empty($search))
                 <p>🔍 "{{ $search }}" ውጤት: {{ $courses->count() }} ኮርስ(ኮርሶች) ተገኝተዋል — <a href="{{ route('home') }}">Clear</a></p>
             @else
-                <p>Video ይምረጡ</p>
+                <p>ማወቅ የሚፈልጉትን Skill ይምረጡ</p>
             @endif
         </div>
 
