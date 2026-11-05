@@ -99,7 +99,7 @@
         </form>
 
         <div class="auth-footer">
-            መለያ የለዎትም? <a href="{{ route('register') }}">ተመዝገቡ / Register</a>
+            New Users? <a href="{{ route('register') }}">ተመዝገቡ / Register</a>
         </div>
     </div>
 </div>
