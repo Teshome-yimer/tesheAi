@@ -21,7 +21,7 @@
                     style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none; background: #ffffff; color: #0f172a; transition: border-color 0.2s;">
             </div>
 
-            <button type="submit" class="btn btn-cyan" style="width: 100%; background: #0ea5e9; color: #ffffff; border: none; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background 0.2s;">
+            <button type="submit" class="btn btn-cyan" style="background: #0ea5e9; color: #ffffff; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: background 0.2s;">
                 Send reset link
             </button>
         </form>
