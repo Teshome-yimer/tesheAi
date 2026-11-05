@@ -9,7 +9,7 @@
 
         @if(session('status'))
             <div class="flash" style="background: #f0fdf4; color: #166534; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem; border: 1px solid #bbf7d0;">
-                {{ session('status') }}  የፓስወርድ ማስተካከያ ሊንክ ወደ ኢሜይልዎ ተልኳል!(Check Your Email Box)
+                {{ session('status') }}  የፓስወርድ ማስተካከያ ሊንክ ወደ ኢሜይልዎ ተልኳል!(Check Your Email Inbox)
             </div>
         @endif
 
