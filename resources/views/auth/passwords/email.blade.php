@@ -1,15 +1,15 @@
 @extends('layouts.app')
 @section('title', 'Reset Password')
 @section('content')
-<div class="auth-wrap" style="background-color: #f8fafc; min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px;">
-    <div class="auth-card" style="background: #ffffff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); width: 100%; max-width: 420px; border: 1px solid #e2e8f0;">
+<div class="auth-wrap" style="background-color: #0b0f19; min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px;">
+    <div class="auth-card" style="background: #ffffff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); width: 100%; max-width: 420px; border: 1px solid #1e293b;">
         
         <h1 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; color: #1e293b;">Reset your password</h1>
         <p style="color: #64748b; margin-bottom: 24px; font-size: 0.95rem;">Enter your email and we will send a password reset link.</p>
 
-       @if(session('status'))
+        @if(session('status'))
             <div class="flash" style="background: #f0fdf4; color: #166534; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem; border: 1px solid #bbf7d0;">
-                {{ session('status') }} የፓስወርድ ማስተካከያ ሊንክ ወደ ኢሜይልዎ ተልኳል!
+                {{ session('status') }}  የፓስወርድ ማስተካከያ ሊንክ ወደ ኢሜይልዎ ተልኳል!(Check Your Email Box)
             </div>
         @endif
 
