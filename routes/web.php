@@ -67,7 +67,12 @@ Route::middleware('auth')->get('/logout', function () {
     request()->session()->regenerateToken();
     return redirect('/login');
 })->name('logout.get');
-
+//adis
+Route::get('/order/{order}/status', function (Order $order) {
+    return response()->json([
+        'status' => $order->status
+    ]);
+});
 // Checkout (requires auth)
 Route::middleware('auth')->group(function () {
     Route::get('/checkout/{slug}', [CheckoutController::class, 'show'])->name('checkout');
