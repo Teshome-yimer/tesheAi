@@ -17,6 +17,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\ChatbotController;
+use App\Models\Order;
 
 // Chatbot
 Route::post('/chatbot', [ChatbotController::class, 'handleChat'])->name('chatbot');
@@ -24,11 +25,20 @@ Route::post('/chatbot', [ChatbotController::class, 'handleChat'])->name('chatbot
 // Sitemap
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
-// Chapa callback (no CSRF) - ከላይ መቀመጡ ደህንነቱ የተጠበቀ ነው
-// Chapa callback & return (no CSRF) - GET እና POST ሁለቱንም እንዲቀበል ማድረግ
+// Chapa callback (no CSRF)
 Route::match(['get', 'post'], '/payment/chapa/callback', [PaymentController::class, 'chapaCallback'])
     ->name('payment.chapa.callback')
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class]);
+
+// Chapa Return (ከ auth ግሩፕ ውጭ መሆን አለበት - ክፍያ ፈጽሞ ሲመለስ ሰሽን እንዳይጠፋ)
+Route::get('/payment/chapa/return/{order}', [PaymentController::class, 'chapaReturn'])->name('payment.chapa.return');
+
+// Order Status API (ለ ዌይት ፔጅ ፖሊንግ የሚያገለግል)
+Route::get('/order/{order}/status', function (Order $order) {
+    return response()->json([
+        'status' => $order->status
+    ]);
+});
 
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -67,18 +77,12 @@ Route::middleware('auth')->get('/logout', function () {
     request()->session()->regenerateToken();
     return redirect('/login');
 })->name('logout.get');
-//adis
-Route::get('/order/{order}/status', function (Order $order) {
-    return response()->json([
-        'status' => $order->status
-    ]);
-});
-// Checkout (requires auth)
+
+// Checkout (requires auth) - (Chapa return ከዚህ ውጭ ወጥቷል)
 Route::middleware('auth')->group(function () {
     Route::get('/checkout/{slug}', [CheckoutController::class, 'show'])->name('checkout');
     Route::post('/coupon/apply', [CheckoutController::class, 'applyCoupon'])->name('coupon.apply');
     Route::post('/payment/chapa/initiate', [PaymentController::class, 'chapaInitiate'])->name('payment.chapa.initiate');
-    Route::get('/payment/chapa/return/{order}', [PaymentController::class, 'chapaReturn'])->name('payment.chapa.return');
     Route::post('/payment/stripe/intent', [PaymentController::class, 'stripeIntent'])->name('payment.stripe.intent');
     Route::get('/payment/stripe/success', [PaymentController::class, 'stripeSuccess'])->name('payment.stripe.success');
 });
@@ -195,7 +199,7 @@ Route::middleware([\App\Http\Middleware\AdminMiddleware::class])->prefix('admin'
     Route::delete('/coupons/{coupon}', [Admin\CouponController::class, 'destroy'])->name('coupons.destroy');
 });
 
-// Storage Route (ማኒፌስት እና ምስሎች CORS እንዳይኖራቸው ከ CORS ሄደር ጋር የተስተካከለ)
+// Storage Route
 Route::get('/storage/{dir}/{filename}', function ($dir, $filename) {
     $safe_dir = basename($dir);
     $safe_filename = basename($filename);
@@ -215,14 +219,14 @@ Route::get('/storage/{dir}/{filename}', function ($dir, $filename) {
         abort(500, 'File permission error.');
     }
 
-    // Response::file ከ file_get_contents ይልቅ ሰርቨር Memory እንዳያልቅ ይረዳል
     return response()->file($path, [
         'Access-Control-Allow-Origin' => '*',
         'Access-Control-Allow-Methods' => 'GET, OPTIONS',
         'Access-Control-Allow-Headers' => 'Content-Type',
     ]);
 });
-// Manifest Route - በ JSON መልክ በቀጥታ የ CORS ችግር ሳይኖረው እንዲሰራ
+
+// Manifest Route
 Route::get('/images/site.webmanifest', function () {
     $manifestData = [
         "name" => "TesheAi Academy",
