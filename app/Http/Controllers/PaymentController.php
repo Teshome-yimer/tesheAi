@@ -77,30 +77,31 @@ class PaymentController extends Controller
         return back()->with('error', 'Payment initialization failed: ' . $errorMsg);
     }
 
-   public function chapaReturn(Request $request, int $order)
-    {
-        $orderModel = Order::findOrFail($order);
+  public function chapaReturn(Request $request, $order)
+{
+    // ትዕዛዙን በ id ወይም በ order_number መፈለግ
+    $orderModel = Order::where('id', $order)
+                    ->orWhere('order_number', $order)
+                    ->firstOrFail();
 
-        // ቀደም ብሎ paid ሆኖ ከሆነ በቀጥታ ወደ ዳሽቦርድ ይመራው
-        if (in_array($orderModel->status, ['paid', 'completed'])) {
-            return redirect()->route('student.dashboard')->with('success', 'Already enrolled!');
-        }
-
-        $verify = $this->chapa->verifyPayment($orderModel->chapa_tx_ref);
-
-        if ($verify['success']) {
-            //  እዚህ ጋር 'status' => 'paid' መታከሉ ችግሩን በቋሚነት ይፈታዋል!
-            $orderModel->update([
-                'status'         => 'paid',
-                'transaction_id' => $verify['data']['id'] ?? null
-            ]);
-
-            $this->enrollment->completePurchase($orderModel);
-            return redirect()->route('student.dashboard')->with('success', '🎉 ምዝገባ ተሳካ! / Enrollment successful!');
-        }
-
-        return redirect()->route('checkout', $orderModel->course->slug)->with('error', 'Payment verification failed.');
+    if (in_array($orderModel->status, ['paid', 'completed'])) {
+        return redirect()->route('student.dashboard')->with('success', 'Already enrolled!');
     }
+
+    $verify = $this->chapa->verifyPayment($orderModel->chapa_tx_ref);
+
+    if ($verify['success']) {
+        $orderModel->update([
+            'status'         => 'paid',
+            'transaction_id' => $verify['data']['id'] ?? null
+        ]);
+
+        $this->enrollment->completePurchase($orderModel);
+        return redirect()->route('student.dashboard')->with('success', '🎉 ምዝገባው ተሳካ!');
+    }
+
+    return redirect()->route('checkout', $orderModel->course->slug)->with('error', 'Payment verification failed.');
+}
 
     public function chapaCallback(Request $request)
     {
