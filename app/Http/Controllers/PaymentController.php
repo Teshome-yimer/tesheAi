@@ -98,35 +98,33 @@ class PaymentController extends Controller
 
 public function chapaCallback(Request $request)
 {
-    // ከ JSON payload ወይም ከ input በቀጥታ ማንበብ
+    // Chapa የሚልከውን tx_ref መቀበል
     $txRef = $request->input('tx_ref') 
           ?? $request->input('trx_ref') 
           ?? $request->json('tx_ref')
           ?? $request->input('data.tx_ref');
 
     if (!$txRef) {
-        \Log::warning('Chapa Webhook: tx_ref missing in payload', [
-            'all' => $request->all(),
-            'json' => $request->json()->all()
-        ]);
+        \Log::warning('Chapa Webhook: tx_ref missing', $request->all());
         return response('OK', 200);
     }
 
     $order = Order::where('chapa_tx_ref', $txRef)->first();
-    
+
     if (!$order || in_array($order->status, ['paid', 'completed'])) {
         return response('OK', 200);
     }
 
+    // ክፍያውን ማረጋገጥ
     $verify = $this->chapa->verifyPayment($txRef);
     if ($verify['success']) {
         $order->update([
-            'status' => 'paid', // ወይም 'completed'
+            'status' => 'paid',
             'transaction_id' => $verify['data']['id'] ?? null
         ]);
-        
+
         $this->enrollment->completePurchase($order);
-        \Log::info("Chapa Webhook: Order {$order->id} successfully updated to paid.");
+        \Log::info("Chapa Webhook: Order {$order->id} updated to paid.");
     }
 
     return response('OK', 200);
