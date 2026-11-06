@@ -29,7 +29,7 @@ class ChapaService
                 'callback_url'  => route('payment.chapa.callback'),
                 'return_url'    => $data['return_url'],
                 'customization' => [
-                    'title'       => 'EduPlatform',
+                    'title'       => 'TesheAi Academy',
                     'description' => substr(preg_replace('/[^a-zA-Z0-9\s\-_\.]/', '', 'Course Enrollment'), 0, 50),
                 ],
             ]);
@@ -52,13 +52,22 @@ class ChapaService
             ->withoutVerifying()
             ->get("{$this->baseUrl}/transaction/verify/{$txRef}");
 
-        if ($response->successful() && $response->json('status') === 'success') {
-            $data = $response->json('data');
-            return [
-                'success' => $data['status'] === 'success',
-                'data'    => $data,
-            ];
+        if ($response->successful()) {
+            $responseData = $response->json();
+            $paymentData = $responseData['data'] ?? null;
+
+            // ክፍያው በ Chapa በኩል በስኬት መጠናቀቁን ማረጋገጥ
+            if ($paymentData && isset($paymentData['status']) && $paymentData['status'] === 'success') {
+                return [
+                    'success' => true,
+                    'data'    => $paymentData,
+                ];
+            }
         }
+
+        \Log::error('Chapa Verification Failed for tx_ref: ' . $txRef, [
+            'response' => $response->json()
+        ]);
 
         return ['success' => false, 'message' => 'Verification failed'];
     }
