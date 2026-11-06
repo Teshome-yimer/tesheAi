@@ -37,29 +37,28 @@ class PaymentController extends Controller
 
         // Create pending order
         $order = Order::create([
-            'order_number'   => Order::generateOrderNumber(),
-            'user_id'        => auth()->id(),
-            'course_id'      => $course->id,
-            'amount'         => $request->amount,
-            'currency'       => 'ETB',
-            'payment_method' => 'chapa',
-            'status'         => 'pending',
-            'chapa_tx_ref'   => $txRef,
-            'coupon_code'    => $request->coupon,
-            'discount_amount'=> $request->discount ?? 0,
+            'order_number'    => Order::generateOrderNumber(),
+            'user_id'         => auth()->id(),
+            'course_id'       => $course->id,
+            'amount'          => $request->amount,
+            'currency'        => 'ETB',
+            'payment_method'  => 'chapa',
+            'status'          => 'pending',
+            'chapa_tx_ref'    => $txRef,
+            'coupon_code'     => $request->coupon,
+            'discount_amount' => $request->discount ?? 0,
         ]);
 
         $result = $this->chapa->initializePayment([
-            'amount'      => $request->amount,
-            'email'       => $request->email,
-            'first_name'  => $nameParts[0],
-            'last_name'   => $nameParts[1] ?? '',
-            'phone'       => $request->phone,
-            'tx_ref'      => $txRef,
-            'return_url'  => route('payment.chapa.return', ['order' => $order->id]),
-                                                 
- 'callback_url' => route('payment.chapa.callback'),
-            'description' => 'Enrollment: ' . $course->title,
+            'amount'       => $request->amount,
+            'email'        => $request->email,
+            'first_name'   => $nameParts[0],
+            'last_name'    => $nameParts[1] ?? '',
+            'phone'        => $request->phone,
+            'tx_ref'       => $txRef,
+            'return_url'   => route('payment.chapa.return', ['order' => $order->id]),
+            'callback_url' => route('payment.chapa.callback'),
+            'description'  => 'Enrollment: ' . $course->title,
         ]);
 
         if ($result['success']) {
@@ -77,30 +76,29 @@ class PaymentController extends Controller
         return back()->with('error', 'Payment initialization failed: ' . $errorMsg);
     }
 
-  public function chapaReturn(Request $request, $order)
-{
-    $orderModel = Order::where('id', $order)
+    public function chapaReturn(Request $request, $order)
+    {
+        $orderModel = Order::where('id', $order)
                     ->orWhere('order_number', $order)
                     ->firstOrFail();
 
-    // በቀጥታ ወደ ዳሽቦርድ ከመላክ ይልቅ ወደ ዌይት ፔጅ ይመራል
-    return view('payment.wait', ['order' => $orderModel]);
-}
+        // ክፍያው አስቀድሞ paid ካልሆነ፣ እዚህ ጋር እናረጋግጣለን
+        if ($orderModel->status !== 'paid' && $orderModel->status !== 'completed') {
+            $verify = $this->chapa->verifyPayment($orderModel->chapa_tx_ref);
 
-    $verify = $this->chapa->verifyPayment($orderModel->chapa_tx_ref);
+            if ($verify['success']) {
+                $orderModel->update([
+                    'status'         => 'paid',
+                    'transaction_id' => $verify['data']['id'] ?? null
+                ]);
 
-    if ($verify['success']) {
-        $orderModel->update([
-            'status'         => 'paid',
-            'transaction_id' => $verify['data']['id'] ?? null
-        ]);
+                $this->enrollment->completePurchase($orderModel);
+            }
+        }
 
-        $this->enrollment->completePurchase($orderModel);
-        return redirect()->route('student.dashboard')->with('success', '🎉 ምዝገባው ተሳካ!');
+        // ወደ ዌይት ፔጅ ይመራል (በጃቫስክሪፕት አማካኝነት ዳሽቦርድ ይከፍታል)
+        return view('payment.wait', ['order' => $orderModel]);
     }
-
-    return redirect()->route('checkout', $orderModel->course->slug)->with('error', 'Payment verification failed.');
-}
 
     public function chapaCallback(Request $request)
     {
@@ -118,9 +116,9 @@ class PaymentController extends Controller
 
         // 2. tx_ref ከተለያዩ የ Chapa Payload አወቃቀሮች መፈለግ
         $txRef = $request->input('tx_ref') 
-              ?? $request->input('trx_ref') 
-              ?? $request->json('tx_ref')
-              ?? $request->input('data.tx_ref');
+                  ?? $request->input('trx_ref') 
+                  ?? $request->json('tx_ref')
+                  ?? $request->input('data.tx_ref');
 
         if (!$txRef) {
             \Log::warning('Chapa Webhook: tx_ref missing in payload', $request->all());
@@ -147,6 +145,7 @@ class PaymentController extends Controller
 
         return response('OK', 200);
     }
+
     // ── STRIPE ─────────────────────────────────────────────────────────
 
     public function stripeIntent(Request $request)
@@ -161,15 +160,15 @@ class PaymentController extends Controller
 
         // Create pending order
         $order = Order::create([
-            'order_number'   => Order::generateOrderNumber(),
-            'user_id'        => auth()->id(),
-            'course_id'      => $course->id,
-            'amount'         => $request->amount,
-            'currency'       => 'USD',
-            'payment_method' => 'stripe',
-            'status'         => 'pending',
-            'coupon_code'    => $request->coupon,
-            'discount_amount'=> $request->discount ?? 0,
+            'order_number'    => Order::generateOrderNumber(),
+            'user_id'         => auth()->id(),
+            'course_id'       => $course->id,
+            'amount'          => $request->amount,
+            'currency'        => 'USD',
+            'payment_method'  => 'stripe',
+            'status'          => 'pending',
+            'coupon_code'     => $request->coupon,
+            'discount_amount' => $request->discount ?? 0,
         ]);
 
         $result = $this->stripe->createPaymentIntent($request->amount, 'usd', [
