@@ -26,7 +26,7 @@
 .main-area { overflow-y:auto; display:flex; flex-direction:column; }
 .topbar { padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
 .video-wrap { position:relative; padding-bottom:56.25%; background:#000; flex-shrink:0; overflow:hidden; }
-.video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:none; }
+.video-wrap iframe, .video-wrap video { position:absolute; inset:0; width:100%; height:100%; border:none; object-fit:contain; }
 .no-video { padding-bottom:30%; background:linear-gradient(135deg,#13131a,#1a1a24); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:var(--muted); }
 
 /* 🛡️ የዩቲዩብ አላስፈላጊ ሎጎዎችን እና ሊንኮች የሚከላከሉ ሽፋኖች (Overlays) */
@@ -116,7 +116,8 @@
                 {{ $isCompleted ? '✅ Completed' : '🔒 Finish Video First' }}
             </button>
         </div>
-        {{-- Video --}}
+
+        {{-- Video Section (Conditional check for Local, YouTube, or Cloudflare/External Links) --}}
         @if($lesson->video_type === 'local' && $lesson->video_path)
         <div class="video-wrap">
             <video id="lesson-video" controls controlslist="nodownload"
@@ -131,36 +132,49 @@
             </video>
         </div>
         
-    
-@elseif($lesson->video_url)
-    @php
-        $videoUrl = $lesson->video_url;
-        $embedUrl = '';
+        @elseif($lesson->video_url)
+            @php
+                $videoUrl = $lesson->video_url;
+                $embedUrl = '';
+                $isYoutube = false;
 
-        // 1. የዩቲዩብ ቪዲዮ ID ከየትኛውም ሊንክ (watch?v= ወይም youtu.be/) ማውጣት
-        preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $videoUrl, $match);
-        $videoId = $match[1] ?? null;
+                // 1. የዩቲዩብ ቪዲዮ ID ከየትኛውም ሊንክ ማውጣት
+                preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $videoUrl, $match);
+                $videoId = $match[1] ?? null;
 
-        if ($videoId) {
-            // 2. ትክክለኛውን Embed ዩአርኤል ከ API parameters ጋር መገንባት
-            $embedUrl = "https://www.youtube-nocookie.com/embed/{$videoId}?enablejsapi=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=1";
-        } else {
-            // ቪዲዮው ዩቲዩብ ካልሆነ የገባውን ሊንክ ባለው መልኩ መጠቀም
-            $embedUrl = $videoUrl;
-        }
-    @endphp
-    <div class="video-wrap">
-        <!-- የላይኛውን ዩቲዩብ ሎጎ የሚሸፍን -->
-        <div class="video-blocker-top"></div>
+                if ($videoId) {
+                    $isYoutube = true;
+                    $embedUrl = "https://www.youtube-nocookie.com/embed/{$videoId}?enablejsapi=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=1";
+                } else {
+                    $embedUrl = $videoUrl; // Cloudflare ወይም ሌሎች ሊንኮች
+                }
+            @endphp
 
-        <iframe id="lesson-iframe" src="{{ $embedUrl }}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-        </iframe>
+            @if($isYoutube)
+                {{-- 📺 ዩቲዩብ ቪዲዮ ከሆነ: ሽፋኖቹን (Overlays) እናሳይ --}}
+                <div class="video-wrap">
+                    <div class="video-blocker-top"></div>
+                    <iframe id="lesson-iframe" src="{{ $embedUrl }}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                    <div class="video-blocker-bottom"></div>
+                </div>
+            @else
+                {{-- ☁️ Cloudflare R2 ወይም ሌላ የቪዲዮ ሊንክ ከሆነ: ምንም ሽፋን (Overlay) ሳይኖረው በሙሉ ስፋት ይጫወታል --}}
+                <div class="video-wrap">
+                    <video id="lesson-video" controls controlslist="nodownload"
+                           style="position:absolute;inset:0;width:100%;height:100%;background:#000;"
+                           preload="auto"
+                           playsinline
+                           webkit-playsinline
+                           x5-playsinline>
+                        <source src="{{ $embedUrl }}" type="video/mp4">
+                        ብሮውዘርዎ ቪዲዮውን ማጫወት አልቻለም።
+                    </video>
+                </div>
+            @endif
 
-        <!-- የታችኛውን የ YouTube ሎጎ እና Watch on YouTube አዝራር የሚዘጋ / የሚሸፍን -->
-        <div class="video-blocker-bottom"></div>
-    </div>
         @else
         <div style="padding:60px 0;background:linear-gradient(135deg,#13131a,#1a1a24);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);">
             <div style="font-size:3rem;">🎥</div>
@@ -168,8 +182,8 @@
         </div>
         @endif
 
-        {{-- Elapsed time bar (local video only) --}}
-        @if($lesson->video_type === 'local' && $lesson->video_path)
+        {{-- Elapsed time bar (local or cloudflare video) --}}
+        @if($lesson->video_type === 'local' || ($lesson->video_url && !isset($isYoutube)))
         <div id="elapsed-bar" style="background:var(--bg3);padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:0.82rem;color:var(--muted);">
             <span>⏱</span>
             <div style="flex:1;background:var(--bg2);border-radius:99px;height:4px;overflow:hidden;">
@@ -321,14 +335,13 @@ function onYouTubeIframeAPIReady() {
 }
 
 function onPlayerStateChange(event) {
-    // YT.PlayerState.ENDED = 0 (ቪዲዮው ሙሉ በሙሉ ሲያበቃ)
     if (event.data === YT.PlayerState.ENDED) {
         unlockCompletionButtons();
-        markComplete(); // አውቶማቲክ Mark Complete ያደርገዋል
+        markComplete();
     }
 }
 
-// ── Elapsed time for local video ──────────────────────────
+// ── Elapsed time for local/cloudflare video ──────────────────────────
 function fmtTime(s) {
     s = Math.floor(s);
     const m = Math.floor(s / 60);
@@ -351,7 +364,6 @@ if (video) {
         if (fill) fill.style.width = pct + '%';
         if (txt)  txt.textContent  = fmtTime(video.currentTime) + ' / ' + fmtTime(video.duration || 0);
 
-        // Save progress every 10 seconds
         if (Math.floor(video.currentTime) - lastSave >= 10) {
             lastSave = Math.floor(video.currentTime);
             fetch('{{ route("student.progress.update") }}', {
@@ -362,7 +374,6 @@ if (video) {
         }
     });
 
-    // Auto-mark complete when 90% watched
     video.addEventListener('timeupdate', () => {
         if (video.duration && (video.currentTime / video.duration) >= 0.9) {
             unlockCompletionButtons();
