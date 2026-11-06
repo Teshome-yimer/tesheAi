@@ -96,29 +96,40 @@ class PaymentController extends Controller
         return redirect()->route('checkout', $orderModel->course->slug)->with('error', 'Payment verification failed.');
     }
 
-    public function chapaCallback(Request $request)
+public function chapaCallback(Request $request)
 {
-    // Chapa ከ JSON body ወይም ከ Query params በሚልክበት መንገድ መፈለግ
-    $txRef = $request->input('trx_ref') 
-          ?? $request->input('tx_ref') 
+    // ከ JSON payload ወይም ከ input በቀጥታ ማንበብ
+    $txRef = $request->input('tx_ref') 
+          ?? $request->input('trx_ref') 
+          ?? $request->json('tx_ref')
           ?? $request->input('data.tx_ref');
 
     if (!$txRef) {
-        \Log::warning('Chapa Webhook: tx_ref missing in payload', $request->all());
-        return response('OK');
+        \Log::warning('Chapa Webhook: tx_ref missing in payload', [
+            'all' => $request->all(),
+            'json' => $request->json()->all()
+        ]);
+        return response('OK', 200);
     }
 
     $order = Order::where('chapa_tx_ref', $txRef)->first();
-    if (!$order || $order->status === 'paid') return response('OK');
+    
+    if (!$order || in_array($order->status, ['paid', 'completed'])) {
+        return response('OK', 200);
+    }
 
     $verify = $this->chapa->verifyPayment($txRef);
     if ($verify['success']) {
-        $order->update(['transaction_id' => $verify['data']['id'] ?? null]);
+        $order->update([
+            'status' => 'paid', // ወይም 'completed'
+            'transaction_id' => $verify['data']['id'] ?? null
+        ]);
+        
         $this->enrollment->completePurchase($order);
         \Log::info("Chapa Webhook: Order {$order->id} successfully updated to paid.");
     }
 
-    return response('OK');
+    return response('OK', 200);
 }
     // ── STRIPE ─────────────────────────────────────────────────────────
 
