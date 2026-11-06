@@ -77,18 +77,24 @@ class PaymentController extends Controller
         return back()->with('error', 'Payment initialization failed: ' . $errorMsg);
     }
 
-    public function chapaReturn(Request $request, int $order)
+   public function chapaReturn(Request $request, int $order)
     {
         $orderModel = Order::findOrFail($order);
 
-        if ($orderModel->status === 'paid') {
+        // ቀደም ብሎ paid ሆኖ ከሆነ በቀጥታ ወደ ዳሽቦርድ ይመራው
+        if (in_array($orderModel->status, ['paid', 'completed'])) {
             return redirect()->route('student.dashboard')->with('success', 'Already enrolled!');
         }
 
         $verify = $this->chapa->verifyPayment($orderModel->chapa_tx_ref);
 
         if ($verify['success']) {
-            $orderModel->update(['transaction_id' => $verify['data']['id'] ?? null]);
+            //  እዚህ ጋር 'status' => 'paid' መታከሉ ችግሩን በቋሚነት ይፈታዋል!
+            $orderModel->update([
+                'status'         => 'paid',
+                'transaction_id' => $verify['data']['id'] ?? null
+            ]);
+
             $this->enrollment->completePurchase($orderModel);
             return redirect()->route('student.dashboard')->with('success', '🎉 ምዝገባ ተሳካ! / Enrollment successful!');
         }
@@ -96,39 +102,51 @@ class PaymentController extends Controller
         return redirect()->route('checkout', $orderModel->course->slug)->with('error', 'Payment verification failed.');
     }
 
-public function chapaCallback(Request $request)
-{
-    // Chapa የሚልከውን tx_ref መቀበል
-    $txRef = $request->input('tx_ref') 
-          ?? $request->input('trx_ref') 
-          ?? $request->json('tx_ref')
-          ?? $request->input('data.tx_ref');
+    public function chapaCallback(Request $request)
+    {
+        // 1. Secret Hash ማረጋገጫ (Chapa Dashboard ላይ ያስገባኸው)
+        $signature = $request->header('x-chapa-signature');
+        $secretHash = config('services.chapa.secret_hash') ?? env('CHAPA_SECRET_HASH');
 
-    if (!$txRef) {
-        \Log::warning('Chapa Webhook: tx_ref missing', $request->all());
+        if ($secretHash && $signature) {
+            $computedSignature = hash_hmac('sha256', $request->getContent(), $secretHash);
+            if (!hash_equals($computedSignature, $signature)) {
+                \Log::warning('Chapa Webhook: Invalid secret hash signature');
+                return response('Invalid Signature', 400);
+            }
+        }
+
+        // 2. tx_ref ከተለያዩ የ Chapa Payload አወቃቀሮች መፈለግ
+        $txRef = $request->input('tx_ref') 
+              ?? $request->input('trx_ref') 
+              ?? $request->json('tx_ref')
+              ?? $request->input('data.tx_ref');
+
+        if (!$txRef) {
+            \Log::warning('Chapa Webhook: tx_ref missing in payload', $request->all());
+            return response('OK', 200);
+        }
+
+        $order = Order::where('chapa_tx_ref', $txRef)->first();
+
+        if (!$order || in_array($order->status, ['paid', 'completed'])) {
+            return response('OK', 200);
+        }
+
+        // 3. ክፍያውን ማረጋገጥ እና Status ወደ paid መቀየር
+        $verify = $this->chapa->verifyPayment($txRef);
+        if ($verify['success']) {
+            $order->update([
+                'status'         => 'paid',
+                'transaction_id' => $verify['data']['id'] ?? null
+            ]);
+
+            $this->enrollment->completePurchase($order);
+            \Log::info("Chapa Webhook: Order {$order->id} successfully updated to paid.");
+        }
+
         return response('OK', 200);
     }
-
-    $order = Order::where('chapa_tx_ref', $txRef)->first();
-
-    if (!$order || in_array($order->status, ['paid', 'completed'])) {
-        return response('OK', 200);
-    }
-
-    // ክፍያውን ማረጋገጥ
-    $verify = $this->chapa->verifyPayment($txRef);
-    if ($verify['success']) {
-        $order->update([
-            'status' => 'paid',
-            'transaction_id' => $verify['data']['id'] ?? null
-        ]);
-
-        $this->enrollment->completePurchase($order);
-        \Log::info("Chapa Webhook: Order {$order->id} updated to paid.");
-    }
-
-    return response('OK', 200);
-}
     // ── STRIPE ─────────────────────────────────────────────────────────
 
     public function stripeIntent(Request $request)
