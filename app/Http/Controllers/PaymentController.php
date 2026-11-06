@@ -79,14 +79,13 @@ class PaymentController extends Controller
 
   public function chapaReturn(Request $request, $order)
 {
-    // ትዕዛዙን በ id ወይም በ order_number መፈለግ
     $orderModel = Order::where('id', $order)
                     ->orWhere('order_number', $order)
                     ->firstOrFail();
 
-    if (in_array($orderModel->status, ['paid', 'completed'])) {
-        return redirect()->route('student.dashboard')->with('success', 'Already enrolled!');
-    }
+    // በቀጥታ ወደ ዳሽቦርድ ከመላክ ይልቅ ወደ ዌይት ፔጅ ይመራል
+    return view('payment.wait', ['order' => $orderModel]);
+}
 
     $verify = $this->chapa->verifyPayment($orderModel->chapa_tx_ref);
 
