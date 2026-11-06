@@ -25,7 +25,8 @@ Route::post('/chatbot', [ChatbotController::class, 'handleChat'])->name('chatbot
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Chapa callback (no CSRF) - ከላይ መቀመጡ ደህንነቱ የተጠበቀ ነው
-Route::post('/payment/chapa/callback', [PaymentController::class, 'chapaCallback'])
+// Chapa callback & return (no CSRF) - GET እና POST ሁለቱንም እንዲቀበል ማድረግ
+Route::match(['get', 'post'], '/payment/chapa/callback', [PaymentController::class, 'chapaCallback'])
     ->name('payment.chapa.callback')
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class]);
 
