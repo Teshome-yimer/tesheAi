@@ -8,39 +8,38 @@ use Illuminate\Support\Facades\Storage;
 
 class FileController extends Controller
 {
-  public function download(LessonFile $file)
+    public function download(LessonFile $file)
     {
-        // Free files — anyone can download (even guests)
-        if (!$file->is_free) {
-            // Must be logged in and enrolled
-            if (!auth()->check()) {
-                return redirect()->route('login')->with('error', 'Please login to download this file.');
-            }
-            if (!auth()->user()->isAdmin() && !auth()->user()->isEnrolledIn($file->course_id)) {
-                return redirect()->route('course.show', $file->course->slug)
-                    ->with('error', 'Enroll in this course to download files.');
-            }
-        }
+        // 1. የፋይሉን ትክክለኛ  getpath ማግኘት
+        $path = $file->file_path;
 
-        // የተለያዩ የዲቪ አቃፊዎችን ማረጋገጫ (Public Disk ወይም Local Storage)
-        $filePath = $file->file_path;
-        
+        // 2. ፋይሉ በየትኛውም ዲስክ ላይ እንዳለ በነፃነት መፈለግ (Public ወይም Storage)
         $fullPath = null;
-        if (Storage::disk('public')->exists($filePath)) {
-            $fullPath = Storage::disk('public')->path($filePath);
-        } elseif (file_exists(storage_path('app/' . $filePath))) {
-            $fullPath = storage_path('app/' . $filePath);
-        } elseif (file_exists(public_path('storage/' . $filePath))) {
-            $fullPath = public_path('storage/' . $filePath);
+        
+        if ($path) {
+            if (Storage::disk('public')->exists($path)) {
+                $fullPath = Storage::disk('public')->path($path);
+            } elseif (file_exists(storage_path('app/public/' . $path))) {
+                $fullPath = storage_path('app/public/' . $path);
+            } elseif (file_exists(storage_path('app/' . $path))) {
+                $fullPath = storage_path('app/' . $path);
+            } elseif (file_exists(public_path('storage/' . $path))) {
+                $fullPath = public_path('storage/' . $path);
+            } elseif (file_exists($path)) {
+                $fullPath = $path;
+            }
         }
 
+        // 3. ፋይሉ ከጠፋ ወይም ካልተገኘ ዝርዝር መልእክት እናሳያለን (404 ፋንታ)
         if (!$fullPath || !file_exists($fullPath)) {
-            // ፋይሉ የት እንደጠፋ ለማወቅ ሎግ መፃፍ እንችላለን
-            \Log::error("Download 404: File not found on disk. Path in DB: " . $filePath);
-            abort(404, 'File not found on server');
+            return response()->json([
+                'error' => 'File not found on disk!',
+                'db_path' => $path,
+                'checked_id' => $file->id
+            ], 404);
         }
 
-        $fileName = $file->title . '.' . $file->file_type;
+        $fileName = ($file->title ?? 'download') . '.' . ($file->file_type ?? 'pdf');
 
         return response()->download($fullPath, $fileName);
     }
