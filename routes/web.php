@@ -98,7 +98,7 @@ Route::middleware('auth')->prefix('documents')->name('documents.')->group(functi
 // 👇 2. ይህንን አዲስ ራውት እዚህ ጋር ጨምረው
 Route::middleware(['auth'])->group(function () {
     Route::get('/student/files/{file}/download', [FileController::class, 'download'])
-        ->name('student.files.download'); // <--- እዚህጋ 'student.' የሚለውን ጨምርበት
+        ->name('files.download'); // ስሙ 'files.download' መሆን አለበት
 });
 // Online quizzes
 Route::middleware('auth')->prefix('quizzes')->name('quizzes.')->group(function () {
