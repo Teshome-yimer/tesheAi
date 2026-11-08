@@ -60,7 +60,7 @@
                             </div>
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <a href="{{ route('student.files.download', $file) }}" class="btn btn-secondary btn-sm" target="_blank">⬇ Download</a>
+                          <a href="{{ route('files.download', $file) }}" class="btn btn-secondary btn-sm" target="_blank">⬇ Download</a>
                             <form method="POST" action="{{ route('admin.files.toggle-free', $file) }}">
                                 @csrf
                                 <button class="btn btn-secondary btn-sm">{{ $file->is_free ? '🔒 Make Private' : '🔓 Make Free' }}</button>
