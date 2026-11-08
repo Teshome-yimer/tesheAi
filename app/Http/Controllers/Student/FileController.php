@@ -10,33 +10,32 @@ class FileController extends Controller
 {
     public function download(LessonFile $file)
     {
-        // 1. የፋይሉን ትክክለኛ  getpath ማግኘት
-        $path = $file->file_path;
-
-        // 2. ፋይሉ በየትኛውም ዲስክ ላይ እንዳለ በነፃነት መፈለግ (Public ወይም Storage)
-        $fullPath = null;
-        
-        if ($path) {
-            if (Storage::disk('public')->exists($path)) {
-                $fullPath = Storage::disk('public')->path($path);
-            } elseif (file_exists(storage_path('app/public/' . $path))) {
-                $fullPath = storage_path('app/public/' . $path);
-            } elseif (file_exists(storage_path('app/' . $path))) {
-                $fullPath = storage_path('app/' . $path);
-            } elseif (file_exists(public_path('storage/' . $path))) {
-                $fullPath = public_path('storage/' . $path);
-            } elseif (file_exists($path)) {
-                $fullPath = $path;
+        // Free files — anyone can download
+        if (!$file->is_free) {
+            if (!auth()->check()) {
+                return redirect()->route('login')->with('error', 'Please login to download this file.');
+            }
+            if (!auth()->user()->isAdmin() && !auth()->user()->isEnrolledIn($file->course_id)) {
+                return redirect()->route('course.show', $file->course->slug)
+                    ->with('error', 'Enroll in this course to download files.');
             }
         }
 
-        // 3. ፋይሉ ከጠፋ ወይም ካልተገኘ ዝርዝር መልእክት እናሳያለን (404 ፋንታ)
+        $path = ltrim($file->file_path, '/');
+
+        // ትክክለኛውን የፋይል ዱካ በ Storage facade ማግኘት
+        $fullPath = null;
+
+        if (Storage::disk('public')->exists($path)) {
+            $fullPath = Storage::disk('public')->path($path);
+        } elseif (file_exists(storage_path('app/public/' . $path))) {
+            $fullPath = storage_path('app/public/' . $path);
+        } elseif (file_exists(storage_path('app/' . $path))) {
+            $fullPath = storage_path('app/' . $path);
+        }
+
         if (!$fullPath || !file_exists($fullPath)) {
-            return response()->json([
-                'error' => 'File not found on disk!',
-                'db_path' => $path,
-                'checked_id' => $file->id
-            ], 404);
+            abort(404, 'File not found on disk path: ' . $path);
         }
 
         $fileName = ($file->title ?? 'download') . '.' . ($file->file_type ?? 'pdf');
