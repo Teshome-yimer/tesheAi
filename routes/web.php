@@ -17,6 +17,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\ChatbotController;
+use App\Http\Controllers\Student\FileController;
 use App\Models\Order;
 
 // Chatbot
@@ -94,7 +95,10 @@ Route::middleware('auth')->prefix('documents')->name('documents.')->group(functi
     Route::get('/{document}/view', [\App\Http\Controllers\Student\DocumentController::class, 'view'])->name('view');
     Route::get('/{document}/download', [\App\Http\Controllers\Student\DocumentController::class, 'download'])->name('download');
 });
-
+// 👇 2. ይህንን አዲስ ራውት እዚህ ጋር ጨምረው
+Route::middleware(['auth'])->group(function () {
+    Route::get('/student/files/{file}/download', [FileController::class, 'download'])->name('student.files.download');
+});
 // Online quizzes
 Route::middleware('auth')->prefix('quizzes')->name('quizzes.')->group(function () {
     Route::get('/', [\App\Http\Controllers\Student\QuizController::class, 'index'])->name('index');
