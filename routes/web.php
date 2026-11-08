@@ -97,7 +97,9 @@ Route::middleware('auth')->prefix('documents')->name('documents.')->group(functi
 });
 // 👇 2. ይህንን አዲስ ራውት እዚህ ጋር ጨምረው
 Route::middleware(['auth'])->group(function () {
-    Route::get('/student/files/{file}/download', [FileController::class, 'download'])->name('student.files.download');
+    // የቀደመውም ሆነ አዲሱ Blade ቪው እንዳይበላሽ ሁለቱንም ስሞች መደገፍ ይቻላል
+    Route::get('/student/files/{file}/download', [FileController::class, 'download'])
+        ->name('files.download');
 });
 // Online quizzes
 Route::middleware('auth')->prefix('quizzes')->name('quizzes.')->group(function () {
