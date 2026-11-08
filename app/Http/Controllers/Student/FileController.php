@@ -10,7 +10,7 @@ class FileController extends Controller
 {
     public function download(LessonFile $file)
     {
-        // Free files — anyone can download
+        // 1. Free ፋይል ካልሆነ የተማሪውን መመዝገብ (Enrollment) ማረጋገጥ
         if (!$file->is_free) {
             if (!auth()->check()) {
                 return redirect()->route('login')->with('error', 'Please login to download this file.');
@@ -21,25 +21,20 @@ class FileController extends Controller
             }
         }
 
-        $path = ltrim($file->file_path, '/');
+        // 2. ፋይሉ ያለው በ Cloudflare R2 (s3) ስለሆነ ዱካውን (Path) እናረጋግጣለን
+        $path = $file->file_path;
 
-        // ትክክለኛውን የፋይል ዱካ በ Storage facade ማግኘት
-        $fullPath = null;
-
-        if (Storage::disk('public')->exists($path)) {
-            $fullPath = Storage::disk('public')->path($path);
-        } elseif (file_exists(storage_path('app/public/' . $path))) {
-            $fullPath = storage_path('app/public/' . $path);
-        } elseif (file_exists(storage_path('app/' . $path))) {
-            $fullPath = storage_path('app/' . $path);
+        if (!$path || !Storage::disk('s3')->exists($path)) {
+            abort(404, 'File not found on Cloudflare R2 storage.');
         }
 
-        if (!$fullPath || !file_exists($fullPath)) {
-            abort(404, 'File not found on disk path: ' . $path);
-        }
+        // 3. ከ Cloudflare R2 ደህንነቱ የተጠበቀ ጊዜያዊ ሊንክ (Temporary URL) ማመንጨት 
+        // (ወይም R2 bucket-ህ Public ከሆነ Storage::disk('s3')->url($path) ማለት ይቻላል)
+        $url = Storage::disk('s3')->temporaryUrl(
+            $path, now()->addMinutes(30)
+        );
 
-        $fileName = ($file->title ?? 'download') . '.' . ($file->file_type ?? 'pdf');
-
-        return response()->download($fullPath, $fileName);
+        // 4. ተማሪውን በቀጥታ ወደ Cloudflare ፋይል ሊንክ ማዞር (Redirect)
+        return redirect()->away($url);
     }
 }
