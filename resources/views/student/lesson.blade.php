@@ -60,8 +60,23 @@
 }
 
 .topbar { padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
-.video-wrap { position:relative; width: 100%; padding-bottom:56.25%; background:#000; flex-shrink:0; overflow:hidden; }
-.video-wrap iframe, .video-wrap video { position:absolute; inset:0; width:100%; height:100%; border:none; object-fit:contain; }
+/* 🎬 ቪዲዮው ሁልጊዜ ልኩን ጠብቆ እንዲቀመጥ (ማስተካከያ) */
+.video-wrap { 
+    position: relative; 
+    width: 100%; 
+    height: 400px; /* የቪዲዮው ማጫወቻ ቋሚ ቁመት */
+    background: #000; 
+    flex-shrink: 0; 
+    overflow: hidden; 
+}
+.video-wrap iframe, .video-wrap video { 
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%; 
+    border: none; 
+    object-fit: contain; 
+}
 .no-video { padding-bottom:30%; background:linear-gradient(135deg,#13131a,#1a1a24); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:var(--muted); }
 
 /* 🛡️ የዩቲዩብ አላስፈላጊ ሎጎዎችን እና ሊንኮች የሚከላከሉ ሽፋኖች (Overlays) */
