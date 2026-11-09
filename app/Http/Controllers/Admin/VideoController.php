@@ -15,13 +15,20 @@ class VideoController extends Controller
             'video' => 'required|file|mimetypes:video/mp4,video/webm,video/ogg,video/avi,video/mov,video/mkv|max:512000', // 500MB
         ]);
 
-        // 1. የቆየውን ቪዲዮ ከ Cloudflare R2 (s3) መሰረዝ
+        // 1. የቆየውን ቪዲዮ ከትክክለኛው ስቶሬጅ መሰረዝ (አሮጌ ከሆነ s3፣ አዲስ ከሆነ s3_new)
         if ($lesson->video_path) {
-            Storage::disk('s3')->delete($lesson->video_path);
+            $disk = str_contains($lesson->video_path, 's3_new') ? 's3_new' : 's3';
+            // ከፈለክ በዳታቤዝ ውስጥ 'disk' የሚል ኮለም ጨምሮ መቆጣጠር ይቻላል፣ 
+            // ለአሁን ግን አሮጌውን በ s3 እንለዋለን
+            if (Storage::disk('s3')->exists($lesson->video_path)) {
+                Storage::disk('s3')->delete($lesson->video_path);
+            } elseif (Storage::disk('s3_new')->exists($lesson->video_path)) {
+                Storage::disk('s3_new')->delete($lesson->video_path);
+            }
         }
 
-        // 2. አዲሱን ቪዲዮ በቀጥታ ወደ Cloudflare R2 (s3) 'videos' ፎልደር መጫን
-        $path = $request->file('video')->store('videos', 's3');
+        // 2. 🚀 አዲሱን ቪዲዮ በቀጥታ ወደ አዲሱ Cloudflare R2 ('s3_new') 'videos' ፎልደር መጫን
+        $path = $request->file('video')->store('videos', 's3_new');
 
         $lesson->update([
             'video_path' => $path,
@@ -29,7 +36,7 @@ class VideoController extends Controller
         ]);
 
         if ($request->ajax() || $request->wantsJson()) {
-            return response()->json(['success' => true, 'message' => 'Video uploaded to Cloudflare R2!']);
+            return response()->json(['success' => true, 'message' => 'Video uploaded to new Cloudflare R2!']);
         }
 
         return back()->with('success', 'Video uploaded successfully!');
@@ -42,12 +49,22 @@ class VideoController extends Controller
             abort(403);
         }
 
-        if (!$lesson->video_path || !Storage::disk('s3')->exists($lesson->video_path)) {
+        if (!$lesson->video_path) {
             abort(404, 'Video not found');
         }
 
-        // ለተማሪው የ 2 ሰዓት ጊዜያዊ ደህንነቱ የተጠበቀ ሊንክ ከ Cloudflare እናመነጫለን
-        $url = Storage::disk('s3')->temporaryUrl($lesson->video_path, now()->addHours(2));
+        // 3. ቪዲዮው ያለው የትኛው ዲስክ ላይ እንደሆነ ቼክ በማድረግ ከዛው እናመጣዋለን (Backward Compatibility)
+        $disk = 's3'; // ነባሩ አሮጌ ዲስክ
+        if (Storage::disk('s3_new')->exists($lesson->video_path)) {
+            $disk = 's3_new'; // አዲሱ ዲስክ ላይ ከሆነ
+        }
+
+        if (!Storage::disk($disk)->exists($lesson->video_path)) {
+            abort(404, 'Video file not found on storage');
+        }
+
+        // ጊዜያዊ ደህንነቱ የተጠበቀ ሊንክ ከትክክለኛው ስቶሬጅ እናመነጫለን
+        $url = Storage::disk($disk)->temporaryUrl($lesson->video_path, now()->addHours(2));
 
         return redirect()->secure($url);
     }
@@ -55,8 +72,13 @@ class VideoController extends Controller
     public function delete(Lesson $lesson)
     {
         if ($lesson->video_path) {
-            // 4. ቪዲዮው ሲሰረዝ ከ Cloudflare R2 እንዲጠፋ ማድረግ
-            Storage::disk('s3')->delete($lesson->video_path);
+            // 4. ቪዲዮው ሲሰረዝ ከየትኛው ስቶሬጅ መጥፋት እንዳለበት ፈልጎ ያጠፋል
+            if (Storage::disk('s3')->exists($lesson->video_path)) {
+                Storage::disk('s3')->delete($lesson->video_path);
+            } elseif (Storage::disk('s3_new')->exists($lesson->video_path)) {
+                Storage::disk('s3_new')->delete($lesson->video_path);
+            }
+
             $lesson->update(['video_path' => null, 'video_type' => 'youtube']);
         }
         return back()->with('success', 'Video deleted!');
