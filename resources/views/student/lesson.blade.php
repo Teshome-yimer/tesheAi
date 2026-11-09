@@ -1,5 +1,4 @@
 @extends('layouts.app')
-{{-- 🎯 አድራሻው (URL) ላይ 'vip-telegram-access' ካለ በቀጥታ ወደ Telegram ያዞረዋል --}}
 @if(str_contains(request()->url(), 'vip-telegram-access'))
     <script>
         window.location.replace("https://t.me/+qDjJMxPexn03NmQ8");
@@ -9,11 +8,11 @@
 @section('title', $lesson->title . ' - ' . $course->title)
 @push('styles')
 <style>
+/* 🌟 አጠቃላይ የገጹ አቀማመጥ (Grid) */
 .viewer-wrap { 
     display: grid; 
     grid-template-columns: 300px 1fr; 
     height: calc(100vh - 65px); 
-    max-height: calc(100vh - 65px);
     overflow: hidden; 
 }
 .sidebar { 
@@ -36,35 +35,22 @@
 .check { width:18px; height:18px; border-radius:50%; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:0.65rem; flex-shrink:0; }
 .l-dur { margin-left:auto; color:var(--muted); font-size:0.73rem; flex-shrink:0; }
 
-/* 🌟 ዋናው ማስተካከያ፡ ቪዲዮው ሳይከፈል በቋሚነት እንዲታይ እና ከታች ያሉት ብቻ ስክሮል እንዲሆኑ */
+/* 🌟 የቀኝ በኩል ዋናው መስኮት (አጠቃላይ ስክሮል እንዲኖረው ይደረጋል) */
 .main-area { 
     height: 100%;
-    max-height: 100%;
+    overflow-y: auto; 
     display: flex; 
     flex-direction: column; 
-    overflow: hidden; /* ዋናው መስኮት እንዳይዝል መከልከል */
-}
-
-/* 🎬 ቪዲዮው ያለበት ሴክሽን (ሁልጊዜ ከላይ ቋሚ ሆኖ ይታያል) */
-.video-section-wrapper {
-    flex-shrink: 0;
-    background: #000;
-}
-
-/* 📜 ከቪዲዮው በታች ያሉ መረጃዎች ብቻ ስክሮል እንዲደረጉ */
-.scrollable-content {
-    flex-grow: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
+    background: var(--bg);
 }
 
 .topbar { padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
-/* 🎬 ቪዲዮው ሁልጊዜ ልኩን ጠብቆ እንዲቀመጥ (ማስተካከያ) */
+
+/* 🎬 የቪዲዮ ማጫወቻው ትክክለኛ ምጥጥነ ገጽታ (Aspect Ratio) */
 .video-wrap { 
     position: relative; 
     width: 100%; 
-    height: 400px; /* የቪዲዮው ማጫወቻ ቋሚ ቁመት */
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
     background: #000; 
     flex-shrink: 0; 
     overflow: hidden; 
@@ -75,11 +61,9 @@
     width: 100%; 
     height: 100%; 
     border: none; 
-    object-fit: contain; 
 }
-.no-video { padding-bottom:30%; background:linear-gradient(135deg,#13131a,#1a1a24); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:var(--muted); }
 
-/* 🛡️ የዩቲዩብ አላስፈላጊ ሎጎዎችን እና ሊንኮች የሚከላከሉ ሽፋኖች (Overlays) */
+/* 🛡️ የዩቲዩብ አላስፈላጊ ሎጎዎችን የሚከላከሉ ሽፋኖች */
 .video-blocker-bottom {
     position: absolute;
     bottom: 0;
@@ -108,11 +92,10 @@
 .inst-role { color:var(--cyan); font-size:0.8rem; margin-top:2px; }
 .inst-bio { color:var(--muted); font-size:0.82rem; margin-top:4px; line-height:1.5; }
 
-.lesson-body { padding:20px; flex:1; }
+.lesson-body { padding:20px; }
 .lesson-desc { color:var(--muted); line-height:1.7; font-size:0.9rem; margin-bottom:20px; }
-.nav-btns { display:flex; justify-content:space-between; gap:12px; padding:16px 20px; border-top:1px solid var(--border); background:var(--bg2); flex-shrink:0; }
+.nav-btns { display:flex; justify-content:space-between; gap:12px; padding:16px 20px; border-top:1px solid var(--border); background:var(--bg2); margin-top: auto; }
 
-/* Locked/Disabled button styling */
 .btn:disabled, .btn[disabled] {
     opacity: 0.5;
     cursor: not-allowed !important;
@@ -159,169 +142,160 @@
         @endforeach
     </div>
 
-    {{-- Main Area --}}
+    {{-- Main Area (Single Scroll Container) --}}
     <div class="main-area">
+        <div class="topbar">
+            <div>
+                <div style="font-size:0.75rem;color:var(--muted);">{{ $course->title }}</div>
+                <div style="font-weight:700;font-size:0.95rem;">{{ $lesson->title }}</div>
+            </div>
+            <button id="complete-btn" onclick="markComplete()"
+                class="btn {{ $isCompleted ? 'btn-secondary' : 'btn-primary' }} btn-sm"
+                {{ $isCompleted ? 'disabled' : 'disabled' }}>
+                {{ $isCompleted ? '✅ Completed' : '🔒 Finish Video First' }}
+            </button>
+        </div>
+
+        {{-- 💡 የማስገንዘቢያ ጽሁፍ (Hint Box) --}}
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(99,102,241,0.1);border-bottom:1px solid rgba(99,102,241,0.2);padding:10px 20px;color:#a5b4fc;font-size:0.82rem;flex-shrink:0;">
+            <span>💡</span>
+            <span><b>ማስታወሻ:</b> ከግራ በኩል የሚፈልጉትን የክፍል ቪዲዮ በመንካት ማጫወቻው ላይ ማየት ይችላሉ።</span>
+        </div>
+
+        {{-- Video Section --}}
+        @if($lesson->video_type === 'local' && $lesson->video_path)
+        <div class="video-wrap">
+            <video id="lesson-video" controls controlslist="nodownload"
+                   style="position:absolute;inset:0;width:100%;height:100%;background:#000;"
+                   preload="auto"
+                   playsinline
+                   webkit-playsinline
+                   x5-playsinline
+                   oncontextmenu="return false;">
+                <source src="{{ route('student.video.stream', $lesson) }}" type="video/mp4">
+                የእርስዎ ብራውዘር ቪዲዮ ማጫወቻውን መደገፍ አልቻለም።
+            </video>
+        </div>
         
-        {{-- 1. ቋሚ ሆኖ የሚቀመጥ የቪዲዮ ክፍል (Video Section Wrapper) --}}
-        <div class="video-section-wrapper">
-            <div class="topbar">
-                <div>
-                    <div style="font-size:0.75rem;color:var(--muted);">{{ $course->title }}</div>
-                    <div style="font-weight:700;font-size:0.95rem;">{{ $lesson->title }}</div>
+        @elseif($lesson->video_url)
+            @php
+                $videoUrl = $lesson->video_url;
+                $embedUrl = '';
+                $isYoutube = false;
+
+                preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $videoUrl, $match);
+                $videoId = $match[1] ?? null;
+
+                if ($videoId) {
+                    $isYoutube = true;
+                    $embedUrl = "https://www.youtube-nocookie.com/embed/{$videoId}?enablejsapi=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=1";
+                } else {
+                    $embedUrl = $videoUrl;
+                }
+            @endphp
+
+            @if($isYoutube)
+                <div class="video-wrap">
+                    <div class="video-blocker-top"></div>
+                    <iframe id="lesson-iframe" src="{{ $embedUrl }}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                    <div class="video-blocker-bottom"></div>
                 </div>
-                <button id="complete-btn" onclick="markComplete()"
-                    class="btn {{ $isCompleted ? 'btn-secondary' : 'btn-primary' }} btn-sm"
-                    {{ $isCompleted ? 'disabled' : 'disabled' }}>
-                    {{ $isCompleted ? '✅ Completed' : '🔒 Finish Video First' }}
-                </button>
-            </div>
-
-            {{-- 💡 የማስገንዘቢያ ጽሁፍ (Hint Box) --}}
-            <div style="display:flex;align-items:center;gap:10px;background:rgba(99,102,241,0.1);border-bottom:1px solid rgba(99,102,241,0.2);padding:10px 20px;color:#a5b4fc;font-size:0.82rem;">
-                <span>💡</span>
-                <span><b>ማስታወሻ:</b> ከግራ በኩል የሚፈልጉትን የክፍል ቪዲዮ በመንካት ማጫወቻው ላይ ማየት ይችላሉ።</span>
-            </div>
-
-            {{-- Video Player --}}
-            @if($lesson->video_type === 'local' && $lesson->video_path)
-            <div class="video-wrap">
-                <video id="lesson-video" controls controlslist="nodownload"
-                       style="position:absolute;inset:0;width:100%;height:100%;background:#000;"
-                       preload="auto"
-                       playsinline
-                       webkit-playsinline
-                       x5-playsinline
-                       oncontextmenu="return false;">
-                    <source src="{{ route('student.video.stream', $lesson) }}" type="video/mp4">
-                    የእርስዎ ብራውዘር ቪዲዮ ማጫወቻውን መደገፍ አልቻለም።
-                </video>
-            </div>
-            
-            @elseif($lesson->video_url)
-                @php
-                    $videoUrl = $lesson->video_url;
-                    $embedUrl = '';
-                    $isYoutube = false;
-
-                    preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $videoUrl, $match);
-                    $videoId = $match[1] ?? null;
-
-                    if ($videoId) {
-                        $isYoutube = true;
-                        $embedUrl = "https://www.youtube-nocookie.com/embed/{$videoId}?enablejsapi=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=1";
-                    } else {
-                        $embedUrl = $videoUrl;
-                    }
-                @endphp
-
-                @if($isYoutube)
-                    <div class="video-wrap">
-                        <div class="video-blocker-top"></div>
-                        <iframe id="lesson-iframe" src="{{ $embedUrl }}"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen>
-                        </iframe>
-                        <div class="video-blocker-bottom"></div>
-                    </div>
-                @else
-                    <div class="video-wrap">
-                        <video id="lesson-video" controls controlslist="nodownload"
-                               style="position:absolute;inset:0;width:100%;height:100%;background:#000;"
-                               preload="auto"
-                               playsinline
-                               webkit-playsinline
-                               x5-playsinline>
-                            <source src="{{ $embedUrl }}" type="video/mp4">
-                            ብሮውዘርዎ ቪዲዮውን ማጫወት አልቻለም።
-                        </video>
-                    </div>
-                @endif
-
             @else
-            <div style="padding:40px 0;background:linear-gradient(135deg,#13131a,#1a1a24);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);">
-                <div style="font-size:2.5rem;">🎥</div>
-                <div>Video coming soon</div>
-            </div>
+                <div class="video-wrap">
+                    <video id="lesson-video" controls controlslist="nodownload"
+                           style="position:absolute;inset:0;width:100%;height:100%;background:#000;"
+                           preload="auto"
+                           playsinline
+                           webkit-playsinline
+                           x5-playsinline>
+                        <source src="{{ $embedUrl }}" type="video/mp4">
+                        ብሮውዘርዎ ቪዲዮውን ማጫወት አልቻለም።
+                    </video>
+                </div>
             @endif
 
-            {{-- Elapsed time bar --}}
-            @if($lesson->video_type === 'local' || ($lesson->video_url && !isset($isYoutube)))
-            <div id="elapsed-bar" style="background:var(--bg3);padding:8px 20px;display:flex;align-items:center;gap:12px;font-size:0.82rem;color:var(--muted);">
-                <span>⏱</span>
-                <div style="flex:1;background:var(--bg2);border-radius:99px;height:4px;overflow:hidden;">
-                    <div id="elapsed-fill" style="height:100%;background:var(--indigo);border-radius:99px;width:0%;transition:width .5s;"></div>
+        @else
+        <div style="padding:60px 0;background:linear-gradient(135deg,#13131a,#1a1a24);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);">
+            <div style="font-size:3rem;">🎥</div>
+            <div>Video coming soon</div>
+        </div>
+        @endif
+
+        {{-- Elapsed time bar --}}
+        @if($lesson->video_type === 'local' || ($lesson->video_url && !isset($isYoutube)))
+        <div id="elapsed-bar" style="background:var(--bg3);padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:0.82rem;color:var(--muted);flex-shrink:0;">
+            <span>⏱</span>
+            <div style="flex:1;background:var(--bg2);border-radius:99px;height:4px;overflow:hidden;">
+                <div id="elapsed-fill" style="height:100%;background:var(--indigo);border-radius:99px;width:0%;transition:width .5s;"></div>
+            </div>
+            <span id="elapsed-text">0:00 / 0:00</span>
+        </div>
+        @endif
+
+        {{-- Instructor Info --}}
+        <div class="instructor-card">
+            <div class="inst-avatar">T</div>
+            <div>
+                <div class="inst-name">Teshome</div>
+                <div class="inst-role">Senior Full Stack Developer</div>
+                <div class="inst-bio">Full-Stack (Node.js, Express.js, PHP(laravel), React, Vue.js, Databases,API & DevOps) ባለሙያ • 4+ ዓመት ልምድ • 5,000+ ተማሪዎች </div>
+            </div>
+        </div>
+
+        {{-- Lesson content --}}
+        <div class="lesson-body">
+            @if($lesson->description)
+            <p class="lesson-desc">{{ $lesson->description }}</p>
+            @endif
+
+            {{-- Files / Downloads --}}
+            @php $files = $lesson->files; @endphp
+            @if($files->count() > 0)
+            <div style="margin-top:8px;">
+                <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:12px;color:var(--cyan);">📎 Downloads</h3>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    @foreach($files as $file)
+                    @php
+                        $canDownload = $file->is_free || (auth()->check() && (auth()->user()->isAdmin() || auth()->user()->isEnrolledIn($file->course_id)));
+                    @endphp
+                    <div style="display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 16px;">
+                        <span style="font-size:1.5rem;">{{ $file->icon }}</span>
+                        <div style="flex:1;">
+                            <div style="font-weight:600;font-size:0.88rem;">{{ $file->title }}</div>
+                            <div style="color:var(--muted);font-size:0.75rem;">{{ strtoupper($file->file_type) }} · {{ $file->file_size_formatted }}
+                                @if($file->is_free) · <span style="color:var(--success);">🔓 Free</span> @endif
+                            </div>
+                        </div>
+                        @if($canDownload)
+                        <a href="{{ route('files.download', $file) }}" class="btn btn-primary btn-sm">⬇ Download</a>
+                        @else
+                        <a href="{{ route('checkout', $course->slug) }}" class="btn btn-secondary btn-sm">🔒 Enroll</a>
+                        @endif
+                    </div>
+                    @endforeach
                 </div>
-                <span id="elapsed-text">0:00 / 0:00</span>
             </div>
             @endif
         </div>
 
-        {{-- 2. ከዚህ በታች ያሉት ዝርዝሮች ብቻ ስክሮል ይደረጋሉ (Scrollable Content) --}}
-        <div class="scrollable-content">
-            
-            {{-- Instructor Info --}}
-            <div class="instructor-card">
-                <div class="inst-avatar">T</div>
-                <div>
-                    <div class="inst-name">Teshome</div>
-                    <div class="inst-role">Senior Full Stack Developer</div>
-                    <div class="inst-bio">Full-Stack (Node.js, Express.js, PHP(laravel), React, Vue.js, Databases,API & DevOps) ባለሙያ • 4+ ዓመት ልምድ • 5,000+ ተማሪዎች </div>
-                </div>
-            </div>
+        {{-- Nav --}}
+        <div class="nav-btns">
+            @if($prevLesson)
+            <a href="{{ route('student.lesson', [$course->slug, $prevLesson->slug ?? $prevLesson->id]) }}" class="btn btn-secondary">← ቀዳሚ</a>
+            @else <div></div> @endif
 
-            {{-- Lesson content --}}
-            <div class="lesson-body">
-                @if($lesson->description)
-                <p class="lesson-desc">{{ $lesson->description }}</p>
-                @endif
-
-                {{-- Files / Downloads --}}
-                @php $files = $lesson->files; @endphp
-                @if($files->count() > 0)
-                <div style="margin-top:8px;">
-                    <h3 style="font-size:0.95rem;font-weight:700;margin-bottom:12px;color:var(--cyan);">📎 Downloads</h3>
-                    <div style="display:flex;flex-direction:column;gap:8px;">
-                        @foreach($files as $file)
-                        @php
-                            $canDownload = $file->is_free || (auth()->check() && (auth()->user()->isAdmin() || auth()->user()->isEnrolledIn($file->course_id)));
-                        @endphp
-                        <div style="display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 16px;">
-                            <span style="font-size:1.5rem;">{{ $file->icon }}</span>
-                            <div style="flex:1;">
-                                <div style="font-weight:600;font-size:0.88rem;">{{ $file->title }}</div>
-                                <div style="color:var(--muted);font-size:0.75rem;">{{ strtoupper($file->file_type) }} · {{ $file->file_size_formatted }}
-                                    @if($file->is_free) · <span style="color:var(--success);">🔓 Free</span> @endif
-                                </div>
-                            </div>
-                            @if($canDownload)
-                            <a href="{{ route('files.download', $file) }}" class="btn btn-primary btn-sm">⬇ Download</a>
-                            @else
-                            <a href="{{ route('checkout', $course->slug) }}" class="btn btn-secondary btn-sm">🔒 Enroll</a>
-                            @endif
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-                @endif
-            </div>
-
-            {{-- Nav --}}
-            <div class="nav-btns">
-                @if($prevLesson)
-                <a href="{{ route('student.lesson', [$course->slug, $prevLesson->slug ?? $prevLesson->id]) }}" class="btn btn-secondary">← ቀዳሚ</a>
-                @else <div></div> @endif
-
-                @if($nextLesson)
-                <a href="{{ route('student.lesson', [$course->slug, $nextLesson->slug ?? $nextLesson->id]) }}"
-                   id="next-btn" class="btn btn-primary {{ $isCompleted ? '' : 'disabled' }}" 
-                   onclick="markAndNext(event, this.href)">
-                    ቀጣይ → Next
-                </a>
-                @else
-                <a href="{{ route('student.dashboard') }}" class="btn btn-cyan">🏆 Course Complete!</a>
-                @endif
-            </div>
-
+            @if($nextLesson)
+            <a href="{{ route('student.lesson', [$course->slug, $nextLesson->slug ?? $nextLesson->id]) }}"
+               id="next-btn" class="btn btn-primary {{ $isCompleted ? '' : 'disabled' }}" 
+               onclick="markAndNext(event, this.href)">
+                ቀጣይ → Next
+            </a>
+            @else
+            <a href="{{ route('student.dashboard') }}" class="btn btn-cyan">🏆 Course Complete!</a>
+            @endif
         </div>
 
     </div>
@@ -336,7 +310,6 @@ const COURSE_ID = {{ $course->id }};
 const IS_COMPLETED = {{ $isCompleted ? 'true' : 'false' }};
 const CSRF     = document.querySelector('meta[name=csrf-token]').content;
 
-// 📌 1. የሳይድባር ስክሮል ፖዚሽን (Scroll Position) ማስታወስ
 document.addEventListener("DOMContentLoaded", function() {
     const sidebar = document.querySelector('.sidebar');
     if (sidebar) {
@@ -403,7 +376,6 @@ async function markAndNext(e, nextUrl) {
     }
 }
 
-// ── YouTube Iframe Player API Setup ────────────────────────
 let ytPlayer;
 function onYouTubeIframeAPIReady() {
     const iframe = document.getElementById('lesson-iframe');
@@ -425,7 +397,6 @@ function onPlayerStateChange(event) {
     }
 }
 
-// ── Elapsed time for local/cloudflare video ──────────────────────────
 function fmtTime(s) {
     s = Math.floor(s);
     const m = Math.floor(s / 60);
