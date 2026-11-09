@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'local'),
+    'default' => env('FILESYSTEM_DISK', 's3'),
 
     /*
     |--------------------------------------------------------------------------
@@ -47,15 +47,30 @@ return [
             'report' => false,
         ],
 
+        // 1. የመጀመሪያው R2 Bucket (እስካሁን የተጫኑት አሮጌ ፋይሎች እና ቪዲዮዎች የሚነበቡበት)
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
             'secret' => env('AWS_SECRET_ACCESS_KEY'),
-            'region' => env('AWS_DEFAULT_REGION'),
+            'region' => env('AWS_DEFAULT_REGION', 'auto'),
             'bucket' => env('AWS_BUCKET'),
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
-            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', true),
+            'throw' => false,
+            'report' => false,
+        ],
+
+        // 2. አዲሱ R2 Bucket (tesheai2-docs) - ከዚህ በኋላ አዲስ የሚጫኑ ፋይሎች እና ቪዲዮዎች የሚቀመጡበት
+        's3_new' => [
+            'driver' => 's3',
+            'key' => env('AWS_NEW_ACCESS_KEY_ID'),
+            'secret' => env('AWS_NEW_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_NEW_DEFAULT_REGION', 'auto'),
+            'bucket' => env('AWS_NEW_BUCKET', 'tesheai2-docs'),
+            'url' => env('AWS_NEW_URL'),
+            'endpoint' => env('AWS_NEW_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_NEW_USE_PATH_STYLE_ENDPOINT', true),
             'throw' => false,
             'report' => false,
         ],
