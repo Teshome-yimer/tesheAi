@@ -15,9 +15,11 @@
 .sidebar-head h3 { font-size:0.85rem; font-weight:700; margin-bottom:8px; color:var(--text); line-height:1.3; }
 .prog-label { display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-top:6px; }
 .sec-title { padding:8px 14px; background:var(--bg3); font-size:0.72rem; font-weight:700; color:#10B981; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--border); }
+
+/* 🎨 የተስተካከለ የቪዲዮ ሊስት ዲዛይን (ከነጭ ውጪ ጎልቶ እንዲታይ) */
 .l-item { display:flex; align-items:center; gap:10px; padding:10px 14px; border-left:3px solid transparent; text-decoration:none; color:var(--text); font-size:0.83rem; transition:.15s; border-bottom:1px solid rgba(255,255,255,.03); }
-.l-item:hover { background:rgba(99,102,241,.08); color:var(--text); }
-.l-item.active { background:rgba(99,102,241,.12); border-left-color:var(--indigo); color:var(--indigo); }
+.l-item:hover { background:rgba(99,102,241,.12); color:#818cf8; }
+.l-item.active { background:rgba(99,102,241,.18); border-left-color:#6366f1; color:#818cf8; font-weight:600; }
 .l-item.done .check { border-color:var(--success); background:rgba(16,185,129,.2); color:var(--success); }
 .check { width:18px; height:18px; border-radius:50%; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:0.65rem; flex-shrink:0; }
 .l-dur { margin-left:auto; color:var(--muted); font-size:0.73rem; flex-shrink:0; }
@@ -95,6 +97,12 @@
             <a href="{{ route('student.lesson', [$course->slug, $sl->slug ?? $sl->id]) }}"
                 class="l-item {{ $cur ? 'active' : '' }} {{ $done ? 'done' : '' }}">
                 <div class="check">{{ $done ? '✓' : '' }}</div>
+                
+                {{-- 🎬 የቪዲዮ ምልክት (Play Icon) ከርዕሱ በፊት እንዲታይ --}}
+                <svg style="width:14px;height:14px;flex-shrink:0;color:{{ $cur ? '#818cf8' : 'var(--muted)' }}" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6 4l12 6-12 6V4z"/>
+                </svg>
+
                 <span style="flex:1;line-height:1.3;">{{ $sl->title }}</span>
                 <span class="l-dur">{{ $sl->duration_minutes }}m</span>
             </a>
@@ -115,6 +123,12 @@
                 {{ $isCompleted ? 'disabled' : 'disabled' }}>
                 {{ $isCompleted ? '✅ Completed' : '🔒 Finish Video First' }}
             </button>
+        </div>
+
+        {{-- 💡 ተማሪዎች ቪዲዮ ማጫወቻ መሆኑን በቀላሉ እንዲረዱት የሚረዳ አጭር መመሪያ (Hint Box) --}}
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(99,102,241,0.1);border-bottom:1px solid rgba(99,102,241,0.2);padding:10px 20px;color:#a5b4fc;font-size:0.82rem;">
+            <span>💡</span>
+            <span><b>ማስታወሻ:</b> ከግራ በኩል የሚፈልጉትን የክፍል ቪዲዮ በመንካት ማጫወቻው ላይ ማየት ይችላሉ።</span>
         </div>
 
         {{-- Video Section (Conditional check for Local, YouTube, or Cloudflare/External Links) --}}
