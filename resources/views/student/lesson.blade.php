@@ -12,7 +12,7 @@
 .viewer-wrap { 
     display: grid; 
     grid-template-columns: 300px 1fr; 
-    height: calc(100vh - 65px); /* ከላይ ያለው ናቪጌሽን ባር ሲቀነስ */
+    height: calc(100vh - 65px); 
     max-height: calc(100vh - 65px);
     overflow: hidden; 
 }
@@ -29,7 +29,6 @@
 .prog-label { display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-top:6px; }
 .sec-title { padding:8px 14px; background:var(--bg3); font-size:0.72rem; font-weight:700; color:#10B981; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--border); }
 
-/* 🎨 የቪዲዮ ሊስት ዲዛይን */
 .l-item { display:flex; align-items:center; gap:10px; padding:10px 14px; border-left:3px solid transparent; text-decoration:none; color:var(--text); font-size:0.83rem; transition:.15s; border-bottom:1px solid rgba(255,255,255,.03); }
 .l-item:hover { background:rgba(99,102,241,.12); color:#818cf8; }
 .l-item.active { background:rgba(99,102,241,.18); border-left-color:#6366f1; color:#818cf8; font-weight:600; }
@@ -37,13 +36,17 @@
 .check { width:18px; height:18px; border-radius:50%; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:0.65rem; flex-shrink:0; }
 .l-dur { margin-left:auto; color:var(--muted); font-size:0.73rem; flex-shrink:0; }
 
-/* Main area */
+/* 🌟 ዋናው መስተካከል ያለበት ክፍል (Main area scrolling & layout) */
 .main-area { 
     height: 100%;
     overflow-y: auto; 
     display: flex; 
     flex-direction: column; 
+    flex-grow: 1;
 }
+.topbar { padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
+.video-wrap { position:relative; width: 100%; padding-bottom:56.25%; background:#000; flex-shrink:0; overflow:hidden; }
+.video-wrap iframe, .video-wrap video { position:absolute; inset:0; width:100%; height:100%; border:none; object-fit:contain; }
 .topbar { padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
 .video-wrap { position:relative; padding-bottom:56.25%; background:#000; flex-shrink:0; overflow:hidden; }
 .video-wrap iframe, .video-wrap video { position:absolute; inset:0; width:100%; height:100%; border:none; object-fit:contain; }
