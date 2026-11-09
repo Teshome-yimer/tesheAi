@@ -9,8 +9,21 @@
 @section('title', $lesson->title . ' - ' . $course->title)
 @push('styles')
 <style>
-.viewer-wrap { display:grid; grid-template-columns:300px 1fr; height:calc(100vh - 65px); overflow:hidden; }
-.sidebar { overflow-y:auto; background:var(--bg2); border-right:1px solid var(--border); display:flex; flex-direction:column; }
+.viewer-wrap { 
+    display: grid; 
+    grid-template-columns: 300px 1fr; 
+    height: calc(100vh - 65px); /* ከላይ ያለው ናቪጌሽን ባር ሲቀነስ */
+    max-height: calc(100vh - 65px);
+    overflow: hidden; 
+}
+.sidebar { 
+    overflow-y: auto; 
+    background: var(--bg2); 
+    border-right: 1px solid var(--border); 
+    display: flex; 
+    flex-direction: column; 
+    height: 100%;
+}
 .sidebar-head { padding:16px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg2); z-index:5; }
 .sidebar-head h3 { font-size:0.85rem; font-weight:700; margin-bottom:8px; color:var(--text); line-height:1.3; }
 .prog-label { display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-top:6px; }
@@ -25,7 +38,12 @@
 .l-dur { margin-left:auto; color:var(--muted); font-size:0.73rem; flex-shrink:0; }
 
 /* Main area */
-.main-area { overflow-y:auto; display:flex; flex-direction:column; }
+.main-area { 
+    height: 100%;
+    overflow-y: auto; 
+    display: flex; 
+    flex-direction: column; 
+}
 .topbar { padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
 .video-wrap { position:relative; padding-bottom:56.25%; background:#000; flex-shrink:0; overflow:hidden; }
 .video-wrap iframe, .video-wrap video { position:absolute; inset:0; width:100%; height:100%; border:none; object-fit:contain; }
