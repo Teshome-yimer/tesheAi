@@ -11,7 +11,7 @@
 .enroll-title { font-weight:700; font-size:1rem; margin-bottom:10px; }
 .enroll-progress-label { display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:6px; }
 
-/* 🛡️ የተስተካከለ የቪዲዮ መሸፈኛ (Overlay) አሰራር */
+/* 🎥 የቪዲዮ ኮንቴይነር (ብሎከሮች ሙሉ በሙሉ ተወግደዋል) */
 .video-container {
     position: relative;
     padding-bottom: 56.25%;
@@ -28,30 +28,6 @@
     height: 100%;
     border: 0;
 }
-
-/* 🛑 የታችኛውን ቀኝ ផ្នែក "Watch on YouTube" አዝራር ሙሉ በሙሉ የሚሸፍን እና ክሊክን የሚከለክል */
-.video-blocker-bottom {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 300px;  /* ስፋቱ በደንብ እንዲሸፍን ተደረገ */
-    height: 80px;  /* ቁመቱ ከፍ ተደረገ */
-    background: transparent;
-    z-index: 30;
-    pointer-events: auto;
-}
-
-/* 🛑 የላይኛውን ክፍል (YouTube Title) ሙሉ በሙሉ የሚሸፍን */
-.video-blocker-top {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 85px;  /* የላይኛውን ባር በሙሉ እንዲሸፍን ከፍ ተደረገ */
-    background: transparent;
-    z-index: 30;
-    pointer-events: auto;
-}
 </style>
 @endpush
 
@@ -60,26 +36,20 @@
     <div class="dash-header">
         <p style="color:var(--cyan);font-size:0.9rem;margin-bottom:6px;">👋 እንኳን ደህና መጡ / Welcome back</p>
         <h1 style="font-size:2rem;font-weight:900;">{{ auth()->user()->name }}</h1>
-        <p style="color:var(--muted);margin-top:8px;">{{ $enrollments->count() }} courses  ከፍለዋን ከታች ( ▶ ስልጠናውን   አስጀምሩ) የሚለውን ተጭነው ስልጠናውን ጀምር/ሪ </p>
+        <p style="color:var(--muted);margin-top:8px;">{{ $enrollments->count() }} courses  ከፍለዋን ከታች ( ▶ ስልጠናውን    አስጀምሩ) የሚለውን ተጭነው ስልጠናውን ጀምር/ሪ </p>
     </div>
 
-    <!-- 🎥 የዌብሳይት አጠቃቀም ማስተዋወቂያ ቪዲዮ (YouTube Embed with Overlays & New ID) -->
+    <!-- 🎥 የዌብሳይት አጠቃቀም ማስተዋወቂያ ቪዲዮ (በራሱ እንዲነሳ (Autoplay) እና ዩቲዩብ ሎጎ እንዲታይ የተደረገ) -->
     <div style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:40px; overflow:hidden;">
         <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:12px; color:var(--text);">💡 የድረገጹ አጠቃቀም መመሪያ (How to use)</h3>
         <div class="video-container">
-            <!-- የላይኛውን ዩቲዩብ ሎጎ የሚሸፍን -->
-            <div class="video-blocker-top"></div>
-            
-            <!-- YouTube Iframe with New Video ID & Security Parameters -->
-            <iframe src="https://www.youtube.com/embed/rT_MgzOs-dE?rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=1" 
+            <!-- YouTube Iframe with Autoplay Enabled -->
+            <iframe src="https://www.youtube.com/embed/rT_MgzOs-dE?autoplay=1&mute=1&rel=1&modestbranding=0" 
                     title="YouTube video player" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                     referrerpolicy="strict-origin-when-cross-origin" 
                     allowfullscreen>
             </iframe>
-
-            <!-- የታችኛውን የ YouTube ሎጎ እና Watch on YouTube አዝራር የሚዘጋ / የሚሸፍን -->
-            <div class="video-blocker-bottom"></div>
         </div>
     </div>
 
