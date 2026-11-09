@@ -1,4 +1,5 @@
 @extends('layouts.app')
+{{-- 🎯 አድራሻው (URL) ላይ 'vip-telegram-access' ካለ በቀጥታ ወደ Telegram ያዞረዋል --}}
 @if(str_contains(request()->url(), 'vip-telegram-access'))
     <script>
         window.location.replace("https://t.me/+qDjJMxPexn03NmQ8");
@@ -8,26 +9,14 @@
 @section('title', $lesson->title . ' - ' . $course->title)
 @push('styles')
 <style>
-/* 🌟 አጠቃላይ የገጹ አቀማመጥ (Grid) */
-.viewer-wrap { 
-    display: grid; 
-    grid-template-columns: 300px 1fr; 
-    height: calc(100vh - 65px); 
-    overflow: hidden; 
-}
-.sidebar { 
-    overflow-y: auto; 
-    background: var(--bg2); 
-    border-right: 1px solid var(--border); 
-    display: flex; 
-    flex-direction: column; 
-    height: 100%;
-}
+.viewer-wrap { display:grid; grid-template-columns:300px 1fr; height:calc(100vh - 65px); overflow:hidden; }
+.sidebar { overflow-y:auto; background:var(--bg2); border-right:1px solid var(--border); display:flex; flex-direction:column; }
 .sidebar-head { padding:16px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg2); z-index:5; }
 .sidebar-head h3 { font-size:0.85rem; font-weight:700; margin-bottom:8px; color:var(--text); line-height:1.3; }
 .prog-label { display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-top:6px; }
 .sec-title { padding:8px 14px; background:var(--bg3); font-size:0.72rem; font-weight:700; color:#10B981; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--border); }
 
+/* 🎨 የቪዲዮ ሊስት ዲዛይን */
 .l-item { display:flex; align-items:center; gap:10px; padding:10px 14px; border-left:3px solid transparent; text-decoration:none; color:var(--text); font-size:0.83rem; transition:.15s; border-bottom:1px solid rgba(255,255,255,.03); }
 .l-item:hover { background:rgba(99,102,241,.12); color:#818cf8; }
 .l-item.active { background:rgba(99,102,241,.18); border-left-color:#6366f1; color:#818cf8; font-weight:600; }
@@ -35,35 +24,14 @@
 .check { width:18px; height:18px; border-radius:50%; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:0.65rem; flex-shrink:0; }
 .l-dur { margin-left:auto; color:var(--muted); font-size:0.73rem; flex-shrink:0; }
 
-/* 🌟 የቀኝ በኩል ዋናው መስኮት (አጠቃላይ ስክሮል እንዲኖረው ይደረጋል) */
-.main-area { 
-    height: 100%;
-    overflow-y: auto; 
-    display: flex; 
-    flex-direction: column; 
-    background: var(--bg);
-}
-
+/* Main area */
+.main-area { overflow-y:auto; display:flex; flex-direction:column; }
 .topbar { padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
+.video-wrap { position:relative; padding-bottom:56.25%; background:#000; flex-shrink:0; overflow:hidden; }
+.video-wrap iframe, .video-wrap video { position:absolute; inset:0; width:100%; height:100%; border:none; object-fit:contain; }
+.no-video { padding-bottom:30%; background:linear-gradient(135deg,#13131a,#1a1a24); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:var(--muted); }
 
-/* 🎬 የቪዲዮ ማጫወቻው ትክክለኛ ምጥጥነ ገጽታ (Aspect Ratio) */
-.video-wrap { 
-    position: relative; 
-    width: 100%; 
-    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-    background: #000; 
-    flex-shrink: 0; 
-    overflow: hidden; 
-}
-.video-wrap iframe, .video-wrap video { 
-    position: absolute; 
-    inset: 0; 
-    width: 100%; 
-    height: 100%; 
-    border: none; 
-}
-
-/* 🛡️ የዩቲዩብ አላስፈላጊ ሎጎዎችን የሚከላከሉ ሽፋኖች */
+/* 🛡️ የዩቲዩብ አላስፈላጊ ሎጎዎችን እና ሊንኮች የሚከላከሉ ሽፋኖች (Overlays) */
 .video-blocker-bottom {
     position: absolute;
     bottom: 0;
@@ -92,10 +60,11 @@
 .inst-role { color:var(--cyan); font-size:0.8rem; margin-top:2px; }
 .inst-bio { color:var(--muted); font-size:0.82rem; margin-top:4px; line-height:1.5; }
 
-.lesson-body { padding:20px; }
+.lesson-body { padding:20px; flex:1; }
 .lesson-desc { color:var(--muted); line-height:1.7; font-size:0.9rem; margin-bottom:20px; }
-.nav-btns { display:flex; justify-content:space-between; gap:12px; padding:16px 20px; border-top:1px solid var(--border); background:var(--bg2); margin-top: auto; }
+.nav-btns { display:flex; justify-content:space-between; gap:12px; padding:16px 20px; border-top:1px solid var(--border); background:var(--bg2); flex-shrink:0; }
 
+/* Locked/Disabled button styling */
 .btn:disabled, .btn[disabled] {
     opacity: 0.5;
     cursor: not-allowed !important;
@@ -142,7 +111,7 @@
         @endforeach
     </div>
 
-    {{-- Main Area (Single Scroll Container) --}}
+    {{-- Main --}}
     <div class="main-area">
         <div class="topbar">
             <div>
@@ -157,7 +126,7 @@
         </div>
 
         {{-- 💡 የማስገንዘቢያ ጽሁፍ (Hint Box) --}}
-        <div style="display:flex;align-items:center;gap:10px;background:rgba(99,102,241,0.1);border-bottom:1px solid rgba(99,102,241,0.2);padding:10px 20px;color:#a5b4fc;font-size:0.82rem;flex-shrink:0;">
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(99,102,241,0.1);border-bottom:1px solid rgba(99,102,241,0.2);padding:10px 20px;color:#a5b4fc;font-size:0.82rem;">
             <span>💡</span>
             <span><b>ማስታወሻ:</b> ከግራ በኩል የሚፈልጉትን የክፍል ቪዲዮ በመንካት ማጫወቻው ላይ ማየት ይችላሉ።</span>
         </div>
@@ -226,7 +195,7 @@
 
         {{-- Elapsed time bar --}}
         @if($lesson->video_type === 'local' || ($lesson->video_url && !isset($isYoutube)))
-        <div id="elapsed-bar" style="background:var(--bg3);padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:0.82rem;color:var(--muted);flex-shrink:0;">
+        <div id="elapsed-bar" style="background:var(--bg3);padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:0.82rem;color:var(--muted);">
             <span>⏱</span>
             <div style="flex:1;background:var(--bg2);border-radius:99px;height:4px;overflow:hidden;">
                 <div id="elapsed-fill" style="height:100%;background:var(--indigo);border-radius:99px;width:0%;transition:width .5s;"></div>
@@ -297,7 +266,6 @@
             <a href="{{ route('student.dashboard') }}" class="btn btn-cyan">🏆 Course Complete!</a>
             @endif
         </div>
-
     </div>
 </div>
 
@@ -310,6 +278,7 @@ const COURSE_ID = {{ $course->id }};
 const IS_COMPLETED = {{ $isCompleted ? 'true' : 'false' }};
 const CSRF     = document.querySelector('meta[name=csrf-token]').content;
 
+// 📌 1. የሳይድባር ስክሮል ፖዚሽን (Scroll Position) ማስታወስ
 document.addEventListener("DOMContentLoaded", function() {
     const sidebar = document.querySelector('.sidebar');
     if (sidebar) {
@@ -376,6 +345,7 @@ async function markAndNext(e, nextUrl) {
     }
 }
 
+// ── YouTube Iframe Player API Setup ────────────────────────
 let ytPlayer;
 function onYouTubeIframeAPIReady() {
     const iframe = document.getElementById('lesson-iframe');
@@ -397,6 +367,7 @@ function onPlayerStateChange(event) {
     }
 }
 
+// ── Elapsed time for local/cloudflare video ──────────────────────────
 function fmtTime(s) {
     s = Math.floor(s);
     const m = Math.floor(s / 60);
