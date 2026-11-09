@@ -16,7 +16,7 @@
 .prog-label { display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-top:6px; }
 .sec-title { padding:8px 14px; background:var(--bg3); font-size:0.72rem; font-weight:700; color:#10B981; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--border); }
 
-/* 🎨 የተስተካከለ የቪዲዮ ሊስት ዲዛይን (ከነጭ ውጪ ጎልቶ እንዲታይ) */
+/* 🎨 የቪዲዮ ሊስት ዲዛይን */
 .l-item { display:flex; align-items:center; gap:10px; padding:10px 14px; border-left:3px solid transparent; text-decoration:none; color:var(--text); font-size:0.83rem; transition:.15s; border-bottom:1px solid rgba(255,255,255,.03); }
 .l-item:hover { background:rgba(99,102,241,.12); color:#818cf8; }
 .l-item.active { background:rgba(99,102,241,.18); border-left-color:#6366f1; color:#818cf8; font-weight:600; }
@@ -98,7 +98,7 @@
                 class="l-item {{ $cur ? 'active' : '' }} {{ $done ? 'done' : '' }}">
                 <div class="check">{{ $done ? '✓' : '' }}</div>
                 
-                {{-- 🎬 የቪዲዮ ምልክት (Play Icon) ከርዕሱ በፊት እንዲታይ --}}
+                {{-- 🎬 የቪዲዮ ምልክት (Play Icon) --}}
                 <svg style="width:14px;height:14px;flex-shrink:0;color:{{ $cur ? '#818cf8' : 'var(--muted)' }}" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M6 4l12 6-12 6V4z"/>
                 </svg>
@@ -125,13 +125,13 @@
             </button>
         </div>
 
-        {{-- 💡 ተማሪዎች ቪዲዮ ማጫወቻ መሆኑን በቀላሉ እንዲረዱት የሚረዳ አጭር መመሪያ (Hint Box) --}}
+        {{-- 💡 የማስገንዘቢያ ጽሁፍ (Hint Box) --}}
         <div style="display:flex;align-items:center;gap:10px;background:rgba(99,102,241,0.1);border-bottom:1px solid rgba(99,102,241,0.2);padding:10px 20px;color:#a5b4fc;font-size:0.82rem;">
             <span>💡</span>
             <span><b>ማስታወሻ:</b> ከግራ በኩል የሚፈልጉትን የክፍል ቪዲዮ በመንካት ማጫወቻው ላይ ማየት ይችላሉ።</span>
         </div>
 
-        {{-- Video Section (Conditional check for Local, YouTube, or Cloudflare/External Links) --}}
+        {{-- Video Section --}}
         @if($lesson->video_type === 'local' && $lesson->video_path)
         <div class="video-wrap">
             <video id="lesson-video" controls controlslist="nodownload"
@@ -152,7 +152,6 @@
                 $embedUrl = '';
                 $isYoutube = false;
 
-                // 1. የዩቲዩብ ቪዲዮ ID ከየትኛውም ሊንክ ማውጣት
                 preg_match('%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i', $videoUrl, $match);
                 $videoId = $match[1] ?? null;
 
@@ -160,12 +159,11 @@
                     $isYoutube = true;
                     $embedUrl = "https://www.youtube-nocookie.com/embed/{$videoId}?enablejsapi=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=1";
                 } else {
-                    $embedUrl = $videoUrl; // Cloudflare ወይም ሌሎች ሊንኮች
+                    $embedUrl = $videoUrl;
                 }
             @endphp
 
             @if($isYoutube)
-                {{-- 📺 ዩቲዩብ ቪዲዮ ከሆነ: ሽፋኖቹን (Overlays) እናሳይ --}}
                 <div class="video-wrap">
                     <div class="video-blocker-top"></div>
                     <iframe id="lesson-iframe" src="{{ $embedUrl }}"
@@ -175,7 +173,6 @@
                     <div class="video-blocker-bottom"></div>
                 </div>
             @else
-                {{-- ☁️ Cloudflare R2 ወይም ሌላ የቪዲዮ ሊንክ ከሆነ: ምንም ሽፋን (Overlay) ሳይኖረው በሙሉ ስፋት ይጫወታል --}}
                 <div class="video-wrap">
                     <video id="lesson-video" controls controlslist="nodownload"
                            style="position:absolute;inset:0;width:100%;height:100%;background:#000;"
@@ -196,7 +193,7 @@
         </div>
         @endif
 
-        {{-- Elapsed time bar (local or cloudflare video) --}}
+        {{-- Elapsed time bar --}}
         @if($lesson->video_type === 'local' || ($lesson->video_url && !isset($isYoutube)))
         <div id="elapsed-bar" style="background:var(--bg3);padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:0.82rem;color:var(--muted);">
             <span>⏱</span>
@@ -280,6 +277,21 @@ const LESSON_ID = {{ $lesson->id }};
 const COURSE_ID = {{ $course->id }};
 const IS_COMPLETED = {{ $isCompleted ? 'true' : 'false' }};
 const CSRF     = document.querySelector('meta[name=csrf-token]').content;
+
+// 📌 1. የሳይድባር ስክሮል ፖዚሽን (Scroll Position) ማስታወስ
+document.addEventListener("DOMContentLoaded", function() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+        const savedScroll = localStorage.getItem('sidebar_scroll_{{ $course->id }}');
+        if (savedScroll) {
+            sidebar.scrollTop = savedScroll;
+        }
+
+        sidebar.addEventListener('scroll', () => {
+            localStorage.setItem('sidebar_scroll_{{ $course->id }}', sidebar.scrollTop);
+        });
+    }
+});
 
 function unlockCompletionButtons() {
     const btn = document.getElementById('complete-btn');
