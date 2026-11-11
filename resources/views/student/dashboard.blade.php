@@ -36,7 +36,7 @@
     <div class="dash-header">
         <p style="color:var(--cyan);font-size:0.9rem;margin-bottom:6px;">👋 እንኳን ደህና መጡ / Welcome back</p>
         <h1 style="font-size:2rem;font-weight:900;">{{ auth()->user()->name }}</h1>
-        <p style="color:var(--muted);margin-top:8px;">{{ $enrollments->count() }} courses  ከፍለዋን ከታች ( ▶ ስልጠናውን    አስጀምሩ) የሚለውን ተጭነው ስልጠናውን ጀምር/ሪ </p>
+        <p style="color:var(--muted);margin-top:8px;">{{ $enrollments->count() }} courses  ከታች ያሉትን ስልጠናዎች ▶ በመጫወት ይጀምሩ </p>
     </div>
 
     <!-- 🎥 የዌብሳይት አጠቃቀም ማስተዋወቂያ ቪዲዮ (በራሱ እንዲነሳ (Autoplay) እና ዩቲዩብ ሎጎ እንዲታይ የተደረገ) -->
