@@ -67,6 +67,12 @@
     <div style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:40px; overflow:hidden;">
         <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:12px; color:var(--text);">💡 የድረገጹ አጠቃቀም መመሪያ (How to use)</h3>
         <div class="video-container">
+           <!-- 🛑 የላይኛውን የዩቲዩብ ርዕስ/ፕሮፋይል መከላከያ (Shield) -->
+            <div class="video-blocker-top"></div>
+
+            <!-- 🛑 የታችኛውን የዩቲዩብ አዝራሮች መከላከያ (Shield) -->
+            <div class="video-blocker-bottom"></div>
+ 
             <!-- YouTube Iframe with Autoplay Enabled -->
             <iframe src="https://www.youtube.com/embed/mt9Qx1jyzjs?autoplay=1&mute=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1" 
                     title="YouTube video player" 
