@@ -10,48 +10,6 @@
 .enroll-body { padding:20px; }
 .enroll-title { font-weight:700; font-size:1rem; margin-bottom:10px; }
 .enroll-progress-label { display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:6px; }
-
-/* 🎥 የቪዲዮ ኮንቴይነር (ብሎከሮች ሙሉ በሙሉ ተወግደዋል) */
-.video-container {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #000;
-}
-.video-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-   /* 🛑 የታችኛውን ቀኝ ផ្នែក "Watch on YouTube" አዝራር ሙሉ በሙሉ የሚሸፍን እና ክሊክን የሚከለክል */
-.video-blocker-bottom {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 300px;  /* ስፋቱ በደንብ እንዲሸፍን ተደረገ */
-    height: 80px;  /* ቁመቱ ከፍ ተደረገ */
-    background: transparent;
-    z-index: 30;
-    pointer-events: auto;
-}
-
-/* 🛑 የላይኛውን ክፍል (YouTube Title) ሙሉ በሙሉ የሚሸፍን */
-.video-blocker-top {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 85px;  /* የላይኛውን ባር በሙሉ እንዲሸፍን ከፍ ተደረገ */
-    background: transparent;
-    z-index: 30;
-    pointer-events: auto;
-}
- 
 </style>
 @endpush
 
@@ -60,26 +18,18 @@
     <div class="dash-header">
         <p style="color:var(--cyan);font-size:0.9rem;margin-bottom:6px;">👋 እንኳን ደህና መጡ / Welcome back</p>
         <h1 style="font-size:2rem;font-weight:900;">{{ auth()->user()->name }}</h1>
-        <p style="color:var(--muted);margin-top:8px;">{{ $enrollments->count() }} courses  ከታች ያሉትን ስልጠናዎች ▶ በመጫወት ይጀምሩ </p>
+        <p style="color:var(--muted);margin-top:8px;">{{ $enrollments->count() }} courses ከታች ያሉትን ስልጠናዎች ▶ በመጫወት ይጀምሩ </p>
     </div>
 
-    <!-- 🎥 የዌብሳይት አጠቃቀም ማስተዋወቂያ ቪዲዮ (በራሱ እንዲነሳ (Autoplay) እና ዩቲዩብ ሎጎ እንዲታይ የተደረገ) -->
+    <!-- 🎥 የ Cloudflare R2 የዌብሳይት አጠቃቀም መመሪያ ቪዲዮ -->
     <div style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:40px; overflow:hidden;">
         <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:12px; color:var(--text);">💡 የድረገጹ አጠቃቀም መመሪያ (How to use)</h3>
-        <div class="video-container">
-           <!-- 🛑 የላይኛውን የዩቲዩብ ርዕስ/ፕሮፋይል መከላከያ (Shield) -->
-            <div class="video-blocker-top"></div>
-
-            <!-- 🛑 የታችኛውን የዩቲዩብ አዝራሮች መከላከያ (Shield) -->
-            <div class="video-blocker-bottom"></div>
- 
-            <!-- YouTube Iframe with Autoplay Enabled -->
-            <iframe src="https://www.youtube.com/embed/mt9Qx1jyzjs?autoplay=1&mute=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1" 
-                    title="YouTube video player" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    referrerpolicy="strict-origin-when-cross-origin" 
-                    allowfullscreen>
-            </iframe>
+        
+        <div style="position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+            <video controls autoplay muted playsinline style="width: 100%; height: auto; display: block; max-height: 500px;">
+                <source src="https://pub-57112a60ec85410cbc021ec9de9da332.r2.dev/tesheai%20academy/1026%20(1).mp4" type="video/mp4">
+                የእርስዎ አሳሽ (Browser) ቪዲዮውን ማጫወት አልቻለም።
+            </video>
         </div>
     </div>
 
@@ -107,7 +57,7 @@
             <div class="enroll-body">
                 <h3 class="enroll-title">{{ $enrollment->course->title }}</h3>
                 <div class="enroll-progress-label">
-                    <span>የከፈሉበት video ነው ያስጀምሩት</span>
+                    <span>የኮርስ ሂደት (Progress)</span>
                     <span>{{ $progress['percentage'] }}%</span>
                 </div>
                 <div class="progress-bar" style="margin-bottom:16px; background:var(--bg3); height:8px; border-radius:4px; overflow:hidden;">
@@ -120,7 +70,7 @@
                     @endif
                 </div>
                 <a href="{{ route('student.course', $enrollment->course->slug) }}" class="btn btn-primary" style="width:100%;justify-content:center;">
-                    {{ $progress['percentage'] > 0 ? '▶ ስልጠናውን አስጀምሩ' : '▶ ስልጠናውን አስጀምሩ' }}
+                    ▶ ስልጠናውን አስጀምሩ
                 </a>
             </div>
         </div>
