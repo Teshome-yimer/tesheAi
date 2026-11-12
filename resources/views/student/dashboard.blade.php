@@ -28,6 +28,30 @@
     height: 100%;
     border: 0;
 }
+   /* 🛑 የታችኛውን ቀኝ ផ្នែក "Watch on YouTube" አዝራር ሙሉ በሙሉ የሚሸፍን እና ክሊክን የሚከለክል */
+.video-blocker-bottom {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 300px;  /* ስፋቱ በደንብ እንዲሸፍን ተደረገ */
+    height: 80px;  /* ቁመቱ ከፍ ተደረገ */
+    background: transparent;
+    z-index: 30;
+    pointer-events: auto;
+}
+
+/* 🛑 የላይኛውን ክፍል (YouTube Title) ሙሉ በሙሉ የሚሸፍን */
+.video-blocker-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;  /* የላይኛውን ባር በሙሉ እንዲሸፍን ከፍ ተደረገ */
+    background: transparent;
+    z-index: 30;
+    pointer-events: auto;
+}
+ 
 </style>
 @endpush
 
@@ -44,7 +68,7 @@
         <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:12px; color:var(--text);">💡 የድረገጹ አጠቃቀም መመሪያ (How to use)</h3>
         <div class="video-container">
             <!-- YouTube Iframe with Autoplay Enabled -->
-            <iframe src="https://www.youtube.com/embed/mt9Qx1jyzjs?autoplay=1&mute=0&rel=0&modestbranding=1" 
+            <iframe src="https://www.youtube.com/embed/mt9Qx1jyzjs?autoplay=1&mute=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1" 
                     title="YouTube video player" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                     referrerpolicy="strict-origin-when-cross-origin" 
