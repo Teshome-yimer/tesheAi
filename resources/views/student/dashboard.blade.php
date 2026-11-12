@@ -44,7 +44,7 @@
         <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:12px; color:var(--text);">💡 የድረገጹ አጠቃቀም መመሪያ (How to use)</h3>
         <div class="video-container">
             <!-- YouTube Iframe with Autoplay Enabled -->
-            <iframe src="https://www.youtube.com/embed/mt9Qx1jyzjs?autoplay=1&mute=0&rel=1&modestbranding=0" 
+            <iframe src="https://www.youtube.com/embed/mt9Qx1jyzjs?autoplay=1&mute=0&rel=0&modestbranding=1" 
                     title="YouTube video player" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                     referrerpolicy="strict-origin-when-cross-origin" 
