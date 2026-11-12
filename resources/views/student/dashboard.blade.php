@@ -26,7 +26,7 @@
         <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:12px; color:var(--text);">💡 የድረገጹ አጠቃቀም መመሪያ (How to use)</h3>
         
         <div style="position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
-            <video controls autoplay muted playsinline style="width: 100%; height: auto; display: block; max-height: 500px;">
+            <video controls autoplay  playsinline style="width: 100%; height: auto; display: block; max-height: 500px;">
                 <source src="https://pub-57112a60ec85410cbc021ec9de9da332.r2.dev/tesheai%20academy/1026%20(1).mp4" type="video/mp4">
                 የእርስዎ አሳሽ (Browser) ቪዲዮውን ማጫወት አልቻለም።
             </video>
