@@ -641,11 +641,19 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 40px;  /* የክቡ በተን መጠን */
+    height: 40px; /* የክቡ በተን መጠን */
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.2);
     transition: all 0.3s ease;
+    overflow: hidden; /* አዶው ከክቡ ውጪ እንዳይወጣ ይቆጣጠራል */
+}
+
+/* የውስጡ ነጭ አዶ የክቡን ያህል ሙሉውን እንዲሞላው ያደርጋል */
+.social-btn svg {
+    width: 26px;  /* የነጩ አዶ መጠን (እንደ ፍላጎትህ ከ 26 እስከ 30 ማስተካከል ትችላለህ) */
+    height: 26px;
+    object-fit: contain;
 }
 
 /* የቴሌግራም ኦፊሴላዊ ከለር */
