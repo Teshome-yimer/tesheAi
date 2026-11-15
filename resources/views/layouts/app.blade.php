@@ -637,54 +637,56 @@
 }
 
 /* የአይኮን በተን አቀማመጥ እና ሳይዝ (ስፋት እና ቁመት ጨምሯል) */
-.social-btn {
+
+/* ስታይሉ በፉተር ውስጥ ባሉ በተኖች ላይ ብቻ እንዲሰራ ተደረገ */
+.custom-animated-footer .social-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;  /* የክቡ በተን መጠን */
-    height: 40px; /* የክቡ በተን መጠን */
+    width: 40px;  
+    height: 40px; 
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.2);
     transition: all 0.3s ease;
-    overflow: hidden; /* አዶው ከክቡ ውጪ እንዳይወጣ ይቆጣጠራል */
+    overflow: hidden; 
+    padding: 0;
 }
 
-/* የውስጡ ነጭ አዶ የክቡን ያህል ሙሉውን እንዲሞላው ያደርጋል */
-.social-btn svg {
-    width: 26px;  /* የነጩ አዶ መጠን (እንደ ፍላጎትህ ከ 26 እስከ 30 ማስተካከል ትችላለህ) */
-    height: 26px;
+.custom-animated-footer .social-btn svg {
+    width: 36px;  
+    height: 36px;
     object-fit: contain;
 }
 
 /* የቴሌግራም ኦፊሴላዊ ከለር */
-.social-btn[aria-label="Telegram"] {
+.custom-animated-footer .social-btn[aria-label="Telegram"] {
     background-color: #24A1DE !important;
     border-color: #24A1DE !important;
     color: #fff !important;
 }
 
 /* የጊትሀብ ኦፊሴላዊ ከለር */
-.social-btn[aria-label="GitHub"] {
+.custom-animated-footer .social-btn[aria-label="GitHub"] {
     background-color: #24292e !important;
     border-color: #24292e !important;
     color: #fff !important;
 }
 
 /* የአፕወርክ ኦፊሴላዊ ከለር */
-.social-btn.upwork-btn {
+.custom-animated-footer .social-btn.upwork-btn {
     background-color: #14a800 !important;
     border-color: #14a800 !important;
     color: #fff !important;
 }
 
 /* የዶላር / የገቢ አኮን ኦፊሴላዊ ከለር */
-.social-btn.dollar-btn {
+.custom-animated-footer .social-btn.dollar-btn {
     background-color: #0070ba !important;
     border-color: #0070ba !important;
     color: #fff !important;
 }
 
-.social-btn:hover {
+.custom-animated-footer .social-btn:hover {
     transform: translateY(-3px) scale(1.1);
     box-shadow: 0 6px 12px rgba(34, 211, 238, 0.4);
 }
