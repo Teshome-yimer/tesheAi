@@ -87,14 +87,14 @@
                         <input type="hidden" name="discount" id="chapa-discount">
                         <input type="hidden" name="amount" id="chapa-amount" value="{{ $course->price_etb }}">
                         <button type="submit" class="btn btn-cyan" style="width:100%;justify-content:center;font-size:1.1rem;padding:16px;">
-                            🚀 Chapa ክፈል / Pay {{ number_format($course->price_etb) }} ETB
+                            Pay {{ number_format($course->price_etb) }} ETB
                         </button>
                     </form>
                 </div>
 
                 {{-- Stripe Tab --}}
                 <div id="tab-stripe" class="tab-content">
-                    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:20px;">💳 Visa / Mastercard / አለም አቀፍ ክፍያ / International card payment</p>
+                    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:20px;">💳 Visa / Mastercard / Coming Soon</p>
                     <div class="form-group">
                         <label class="form-label">Card Details</label>
                         <div id="stripe-card"></div>
