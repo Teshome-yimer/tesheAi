@@ -65,7 +65,10 @@
         </div>
        <style>@keyframes slideRight { 0% { transform:translateX(650px); } 100% { transform:translateX(-100%); } }</style>
         <h1>🚫 <span class="grad-text">No TikTok</span> </h1>
-        <p>TesheAi Academy በብዙዎች ዘንድ የታወቁ እና ከፍተኛ እውቅና ያላቸው ባለሙያዎች በከፍተኛ ዋጋ (እስከ 5,000 ብር) የሚሸጧቸውን ሙሉ የቪዲዮ ስልጠናዎች በአንድ ቦታ አሰባስቦ የሚያቀርብ የትምህርት መድረክ ነው። ማንኛውም ሰው በገንዘብ ምክንያት ሳይወሰን መማር እንዲችል፣ እነዚህን አጠቃላይ ስልጠናዎች እንዲያገኙ አዘጋጅተናል። ገንዘብዎን እየቆጠቡ በጥራት ይማሩ፤ Skillዎን ያዳብሩ! በተጨማሪም ሌሎች አዳዲስ እና ጠቃሚ ስልጠናዎችን እያዘጋጀን ስለምንልክ በጉጉት ጠብቁን.......! </p>
+        <p>
+   <p style="color: #cbd5e1; font-size: 0.96rem; line-height: 1.7; max-width: 620px; margin: 0 auto 18px;">
+    <strong style="color: var(--cyan);">All-Skill House</strong>  ከፍተኛ ዋጋ የሚጠይቁ ሙሉ የቪዲዮ ስልጠናዎችን በቅናሽ እና በቀላል ክፍያ እያገኙ፣ የዩኒቨርሲቲ ፈተናዎችን፣ ሞጁሎችን፣ መጻሕፍትን፣ ኩዊዞችን እና ተፈላጊ የዲጂታል ክህሎት ኮርሶችን በአንድ ቦታ የሚያቀርብ መድረክ ነው። <span style="color: #e2e8f0; font-weight: 600;">ክህሎትዎን ያዳብሩ፣ ገንዘብዎን ይቆጥቡ!</span>
+</p>
 
           {{-- <div class="hero-btns">
             <a href="#courses" class="btn btn-primary" style="padding: 12px 28px; font-weight: 700;">Start Learning free</a>
