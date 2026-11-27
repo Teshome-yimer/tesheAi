@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Tesheai Academy Learn Tech Skills')
+@section('title', 'All-Skill House — Courses, University Exams, Books & Quizzes')
 
 @push('styles')
 <style>
@@ -58,10 +58,15 @@
 <div class="container">
     {{-- Hero --}}
     <section class="hero">
-        <span class="hero-badge">TesheAi Academy | ልዩ የትምህርት ዕድል – እስከ 99% ቅናሽ!</span>
+       <div style="overflow:hidden; max-width:650px; margin:0 auto 12px;">
+            <span class="hero-badge" style="display:inline-block; white-space:nowrap; margin-bottom:0; animation:slideRight 14s linear infinite;">
+                All-Skill House | ልዩ የትምህርት ዕድል – እስከ 99% ቅናሽ!
+            </span>
+        </div>
+        <style>@keyframes slideRight { 0% { transform:translateX(-100%); } 100% { transform:translateX(650px); } }</style>
         <h1>🚫 <span class="grad-text">No TikTok</span> </h1>
         <p>TesheAi Academy በብዙዎች ዘንድ የታወቁ እና ከፍተኛ እውቅና ያላቸው ባለሙያዎች በከፍተኛ ዋጋ (እስከ 5,000 ብር) የሚሸጧቸውን ሙሉ የቪዲዮ ስልጠናዎች በአንድ ቦታ አሰባስቦ የሚያቀርብ የትምህርት መድረክ ነው። ማንኛውም ሰው በገንዘብ ምክንያት ሳይወሰን መማር እንዲችል፣ እነዚህን አጠቃላይ ስልጠናዎች እንዲያገኙ አዘጋጅተናል። ገንዘብዎን እየቆጠቡ በጥራት ይማሩ፤ Skillዎን ያዳብሩ! በተጨማሪም ሌሎች አዳዲስ እና ጠቃሚ ስልጠናዎችን እያዘጋጀን ስለምንልክ በጉጉት ጠብቁን.......! </p>
-        
+
           {{-- <div class="hero-btns">
             <a href="#courses" class="btn btn-primary" style="padding: 12px 28px; font-weight: 700;">Start Learning free</a>
         </div>  --}}
