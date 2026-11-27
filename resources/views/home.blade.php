@@ -59,7 +59,7 @@
     {{-- Hero --}}
     <section class="hero">
        <div style="overflow:hidden; max-width:650px; margin:0 auto 12px;">
-            <span class="hero-badge" style="display:inline-block; white-space:nowrap; margin-bottom:0; animation:slideRight 30s linear infinite;">
+            <span class="hero-badge" style="display:inline-block; white-space:nowrap; margin-bottom:0; animation:slideRight 22s linear infinite;">
                 All-Skill House | ልዩ የትምህርት ዕድል – እስከ 99% ቅናሽ!
             </span>
         </div>
