@@ -59,7 +59,7 @@
     {{-- Hero --}}
     <section class="hero">
        <div style="overflow:hidden; max-width:650px; margin:0 auto 12px;">
-            <span class="hero-badge" style="display:inline-block; white-space:nowrap; margin-bottom:0; animation:slideRight 22s linear infinite;">
+            <span class="hero-badge" style="display:inline-block; white-space:nowrap; margin-bottom:0; animation:slideRight 17s linear infinite;">
                 All-Skill House | ልዩ የትምህርት ዕድል – እስከ 99% ቅናሽ!
             </span>
         </div>
@@ -67,7 +67,7 @@
         <h1>🚫 <span class="grad-text">No TikTok</span> </h1>
         <p>
    <p style="color: #cbd5e1; font-size: 0.96rem; line-height: 1.7; max-width: 620px; margin: 0 auto 18px;">
-    <strong style="color: var(--cyan);">All-Skill House</strong>  ከፍተኛ ዋጋ የሚጠይቁ ሙሉ የቪዲዮ ስልጠናዎችን በቅናሽ እና በቀላል ክፍያ እያገኙ፣ የዩኒቨርሲቲ ፈተናዎችን፣ ሞጁሎችን፣ መጻሕፍትን፣ ኩዊዞችን እና ተፈላጊ የዲጂታል ክህሎት ኮርሶችን በአንድ ቦታ የሚያቀርብ መድረክ ነው። <span style="color: #e2e8f0; font-weight: 600;">ክህሎትዎን ያዳብሩ፣ ገንዘብዎን ይቆጥቡ!</span>
+    <strong style="color: var(--cyan);">All-Skill House</strong>  ከፍተኛ ዋጋ የሚጠይቁ ሙሉ የቪዲዮ ስልጠናዎችን በቅናሽ እና በቀላል ክፍያ ያገኛሉ ፣ የዩኒቨርሲቲ ፈተናዎችን፣ ሞጁሎችን፣ መጻሕፍትን፣ ኩዊዞችን እና ተፈላጊ የዲጂታል ክህሎት ኮርሶችን በአንድ ቦታ የሚያቀርብ መድረክ ነው። <span style="color: #e2e8f0; font-weight: 600;">ክህሎትዎን ያዳብሩ፣ ገንዘብዎን ይቆጥቡ!</span>
 </p>
 
           {{-- <div class="hero-btns">
