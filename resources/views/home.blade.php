@@ -67,7 +67,7 @@
         <h1>🚫 <span class="grad-text">No TikTok</span> </h1>
         <p>
    <p style="color: #cbd5e1; font-size: 0.96rem; line-height: 1.7; max-width: 620px; margin: 0 auto 18px;">
-    <strong style="color: var(--cyan);">All-Skill House</strong>  ከፍተኛ ዋጋ የሚጠይቁ ሙሉ የቪዲዮ ስልጠናዎችን በቅናሽ እና በቀላል ክፍያ ያገኛሉ ፣ የዩኒቨርሲቲ ፈተናዎችን፣ ሞጁሎችን፣ መጻሕፍትን፣ ኩዊዞችን እና ተፈላጊ የዲጂታል ክህሎት ኮርሶችን በአንድ ቦታ የሚያቀርብ መድረክ ነው። <span style="color: #e2e8f0; font-weight: 600;">ክህሎትዎን ያዳብሩ፣ ገንዘብዎን ይቆጥቡ!</span>
+    <strong style="color: var(--cyan);">All-Skill House</strong>  ከፍተኛ ዋጋ የሚጠይቁ ሙሉ የቪዲዮ ስልጠናዎችን በቅናሽ እና በቀላል ክፍያ ያገኛሉ ፣ University Freshman Exam Book (free)፣ Modules(free)፣ Quizes (free) እና ተፈላጊ የ(VIP) ዲጂታል ክህሎት ኮርሶችን For(Paid) በአንድ ቦታ የሚያቀርብ መድረክ ነው። <span style="color: #e2e8f0; font-weight: 600;">ክህሎትዎን ያዳብሩ፣ ገንዘብዎን ይቆጥቡ!</span>
 </p>
 
           {{-- <div class="hero-btns">
