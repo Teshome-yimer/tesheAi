@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container" style="padding:32px 24px 60px;max-width:840px;">
-    <a href="{{ route('quizzes.index') }}" style="font-size:0.85rem;color:var(--muted);">← ሁሉም ፈተናዎች / All Quizzes</a>
+    <a href="{{ route('quizzes.index') }}" style="font-size:0.85rem;color:var(--muted);">←  All Quizzes</a>
 
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 8px;">
         <h1 style="font-size:1.5rem;font-weight:800;">📝 {{ $quiz->title }}</h1>
