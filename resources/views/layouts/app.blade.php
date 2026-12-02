@@ -18,14 +18,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- ===== የ SEO META TAGS (በዚህ ቦታ ይተካ/ይግባ) ===== -->
-    <meta name="description" content="Web Development, Freelancing (Upwork), Graphic Design, Video Editing & Digital Marketing—plus free University Exams, Quizzes & PDF Books.">
+    <meta name="description" content="Freshman exam, Web Development, Freelancing (Upwork), Graphic Design, Video Editing & Digital Marketing—plus free University Exams, Quizzes & PDF Books.">
     <meta name="keywords" content=" tesheai,tesheai.com,Tesheai, evangadi,honasmuhe,ethiocoder,5 million coder,Tesheai Academy, Teshe AI, Programming Courses Ethiopia, Computer Science Amharic, Web Development Amharic, የሶፍትዌር ትምህርት, የፕሮግራሚንግ ኮርስ">
     <meta name="author" content="Tesheai Academy">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph Meta Tags (ለ Facebook፣ Telegram እና WhatsApp Link Share ሲደረግ እንዲያምር) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content=" Online Courses, University Exams, Quizzes & Free Books">
+    <meta property="og:title" content=" Online Courses, University Freshman Exams, Quizzes & Free Books">
     <meta property="og:description" content="<meta name="twitter:description" Upwork Freelancing, Graphic Design, App Development, Video Editing, Digital & Social Media Marketing—plus get free University Exams, Quizzes, Interview Guides & PDF Books.">
     <meta property="og:url" content="https://tesheai.com">
     <meta property="og:site_name" content="Tesheai Academy">
